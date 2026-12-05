@@ -19,13 +19,27 @@ from backend.mcp_tools import (
 
 st.set_page_config(
     page_title="Groww Pulse — Customer Review Intelligence",
-    page_icon="🟢",
+    page_icon=":material/insights:",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
 # ---------------------------------------------------------------------------
-# Modern SaaS CSS & Motion Animations
+# Monochrome Lucide-Style SVG Icons (16px / 18px)
+# ---------------------------------------------------------------------------
+SVG_ICONS = {
+    "logo": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+    "upload": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>',
+    "sparkles": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    "shield": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>',
+    "file": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    "thumbs": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
+    "ext": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
+    "info": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+}
+
+# ---------------------------------------------------------------------------
+# Minimalist Fintech CSS (Groww / Stripe / Linear Design System)
 # ---------------------------------------------------------------------------
 st.markdown(
     """
@@ -33,8 +47,8 @@ st.markdown(
       @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
       html, body, [class*="css"] {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        color: #0F172A;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #111827;
       }
       h1, h2, h3, .brand-title {
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
@@ -52,255 +66,211 @@ st.markdown(
       }
 
       .stApp {
-        background:
-          radial-gradient(circle at 12% 4%, rgba(0, 208, 156, 0.11) 0%, transparent 42%),
-          radial-gradient(circle at 88% 12%, rgba(83, 103, 255, 0.09) 0%, transparent 40%),
-          #F6F8FB;
+        background: #FAFAFB;
       }
       .block-container {
-        padding-top: 1.75rem;
-        padding-bottom: 3rem;
-        max-width: 1180px;
+        padding-top: 2rem;
+        padding-bottom: 3.5rem;
+        max-width: 1140px;
       }
 
-      /* Motion Keyframes */
-      @keyframes fadeSlideUp {
-        0% { opacity: 0; transform: translateY(18px); }
+      /* Subtle editorial entrance */
+      @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(8px); }
         100% { opacity: 1; transform: translateY(0); }
       }
-      @keyframes floatGentle {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-7px); }
-      }
-      @keyframes livePulse {
-        0% { box-shadow: 0 0 0 0 rgba(0, 208, 156, 0.55); }
-        70% { box-shadow: 0 0 0 8px rgba(0, 208, 156, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(0, 208, 156, 0); }
-      }
-      @keyframes shimmerLine {
-        0% { background-position: -200% 0; }
-        100% { background-position: 200% 0; }
-      }
+      .fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      .d1 { animation-delay: 0.05s; }
+      .d2 { animation-delay: 0.10s; }
+      .d3 { animation-delay: 0.15s; }
 
-      .anim-up { animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-      .delay-1 { animation-delay: 0.06s; }
-      .delay-2 { animation-delay: 0.14s; }
-      .delay-3 { animation-delay: 0.22s; }
-      .delay-4 { animation-delay: 0.30s; }
-
-      .float-card {
-        animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both,
-                   floatGentle 5.5s ease-in-out 0.8s infinite;
-      }
-
-      .live-dot {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #00D09C;
-        animation: livePulse 2s infinite;
-        margin-right: 7px;
-      }
-
-      /* Brand & Pills */
+      /* Brand Mark */
       .logo-mark {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
         flex-shrink: 0;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #00D09C 0%, #5367FF 100%);
+        border-radius: 10px;
+        background: #00B386;
         color: #FFFFFF;
-        font-weight: 800;
-        font-size: 18px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 8px 18px -6px rgba(0, 208, 156, 0.5);
       }
-      .hero-pill {
+      .eyebrow {
         display: inline-flex;
         align-items: center;
+        gap: 6px;
         background: #ECFDF5;
-        color: #047857;
-        border: 1px solid #A7F3D0;
+        color: #065F46;
+        border: 1px solid #D1FAE5;
         border-radius: 999px;
-        padding: 5px 14px;
-        font-size: 12.5px;
-        font-weight: 700;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
         margin-bottom: 14px;
       }
       .hero-title {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+        font-size: clamp(1.95rem, 3.1vw, 2.65rem);
         font-weight: 800;
-        line-height: 1.15;
+        line-height: 1.14;
         letter-spacing: -0.025em;
-        color: #0F172A;
+        color: #111827;
         margin: 0 0 14px 0;
       }
-      .hero-gradient-text {
-        background: linear-gradient(90deg, #00A87E 0%, #5367FF 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
       .hero-sub {
-        font-size: 1.04rem;
-        line-height: 1.6;
-        color: #475569;
+        font-size: 1.02rem;
+        line-height: 1.62;
+        color: #4B5563;
         margin: 0 0 22px 0;
       }
 
-      /* Floating Hero Preview Mockup */
-      .preview-shell {
+      /* Clean Mockup Card */
+      .preview-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 22px;
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
         padding: 1.35rem;
-        box-shadow: 0 24px 50px -18px rgba(15, 23, 42, 0.16);
+        box-shadow: 0 10px 25px -15px rgba(17, 24, 39, 0.12);
       }
-      .shimmer-bar {
-        height: 5px;
-        border-radius: 99px;
-        background: linear-gradient(90deg, #00D09C 0%, #5367FF 50%, #00D09C 100%);
-        background-size: 200% 100%;
-        animation: shimmerLine 3.2s linear infinite;
-        margin-bottom: 14px;
-      }
-      .mini-row {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
+      .preview-row {
+        background: #F9FAFB;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
         padding: 0.75rem 0.95rem;
         margin-bottom: 0.6rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
       }
 
-      /* How It Works Cards */
+      /* Step Cards */
       .step-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 18px;
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
         padding: 1.35rem;
         height: 100%;
-        box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.08);
-        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        transition: border-color 0.2s ease, transform 0.2s ease;
       }
       .step-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 18px 36px -16px rgba(0, 208, 156, 0.22);
-        border-color: #A7F3D0;
+        border-color: #CBD5E1;
+        transform: translateY(-2px);
       }
-      .step-num-badge {
+      .icon-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: #F3F4F6;
+        color: #111827;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #ECFDF5 0%, #EEF2FF 100%);
-        color: #047857;
-        font-weight: 800;
-        font-size: 13px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
       }
 
-      /* Workspace Cards */
+      /* Workspace Elements */
       .data-strip {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 14px;
-        padding: 0.8rem 1.15rem;
-        margin: 0.65rem 0 0.85rem 0;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        padding: 0.75rem 1.1rem;
+        margin: 0.75rem 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 10px;
       }
-      .insight-banner {
-        background: linear-gradient(90deg, #FFFFFF 0%, #F0FDF9 100%);
-        border: 1px solid #A7F3D0;
-        border-left: 5px solid #00D09C;
-        border-radius: 14px;
-        padding: 0.95rem 1.25rem;
+      .finding-box {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        padding: 0.9rem 1.15rem;
         margin: 0.5rem 0 1rem 0;
-        font-size: 14.5px;
-        color: #0F172A;
+        font-size: 14px;
+        color: #1F2937;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
       }
       .kpi-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 16px;
-        padding: 1rem 1.2rem;
-        min-height: 108px;
-        box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.08);
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        min-height: 102px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
       }
       .kpi-label {
         font-size: 11.5px;
-        font-weight: 700;
-        color: #64748B;
+        font-weight: 600;
+        color: #6B7280;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
       }
       .kpi-value {
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 22px;
-        font-weight: 800;
-        color: #0F172A;
+        font-weight: 700;
+        color: #111827;
         margin-top: 6px;
       }
-      .kpi-sub { font-size: 12px; color: #64748B; margin-top: 4px; }
+      .kpi-sub { font-size: 12px; color: #6B7280; margin-top: 4px; }
 
-      .biz-panel {
+      .panel {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 16px;
-        padding: 1.2rem 1.3rem;
-        box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
+        padding: 1.25rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
       }
       .panel-kicker {
         font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
+        font-weight: 600;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: #00A87E;
+        color: #6B7280;
       }
       .panel-title {
         font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 17px;
-        font-weight: 800;
-        color: #0F172A;
-        margin: 2px 0 10px 0;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: #111827;
+        margin: 2px 0 12px 0;
       }
-      .voice-card {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-left: 4px solid #00D09C;
-        border-radius: 12px;
+      .quote-item {
+        background: #F9FAFB;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
         padding: 0.85rem 1rem;
         margin-bottom: 0.65rem;
       }
-      .source-chip {
-        display: inline-block;
-        background: #EEF2FF;
-        color: #4338CA;
-        border: 1px solid #C7D2FE;
-        border-radius: 999px;
-        padding: 4px 12px;
+      .source-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #F9FAFB;
+        color: #111827;
+        border: 1px solid #E5E7EB;
+        border-radius: 8px;
+        padding: 5px 11px;
         font-size: 12px;
         font-weight: 600;
         text-decoration: none;
         margin-right: 6px;
         margin-top: 4px;
+        transition: background 0.15s ease;
       }
+      .source-link:hover { background: #F3F4F6; }
+
+      /* Clean Underline Tabs */
       button[data-baseweb="tab"] {
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         font-size: 14px !important;
-        padding: 10px 18px !important;
+        padding: 10px 16px !important;
       }
     </style>
     """,
@@ -358,119 +328,117 @@ def _short_fee_label(fee_det: dict) -> str:
         "exit_load": "Exit Load",
         "expense_ratio": "Expense Ratio",
         "stamp_duty": "Stamp Duty",
-        "platform_commission": "0% Commission Confusion",
+        "platform_commission": "Commission Confusion",
         "taxes_dp": "Tax / DP Charges",
     }
     return mapping.get(fee_det.get("fee_key", ""), "Fee Confusion")
 
 
 # ===========================================================================
-# PAGE 1: ANIMATED SAAS HOMEPAGE
+# PAGE 1: MINIMALIST SAAS HOMEPAGE
 # ===========================================================================
 if st.session_state.page == "home":
-    # Top Navbar
-    nav_l, nav_r = st.columns([3.5, 1.1], vertical_alignment="center")
+    nav_l, nav_r = st.columns([4.0, 1.0], vertical_alignment="center")
     with nav_l:
         st.markdown(
-            """
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div class="logo-mark">G</div>
+            f"""
+            <div style="display:flex;align-items:center;gap:11px;">
+              <div class="logo-mark">{SVG_ICONS['logo']}</div>
               <div>
-                <span class="brand-title" style="font-size:1.2rem;font-weight:800;color:#0F172A;">Groww Pulse</span>
-                <span style="font-size:12px;color:#64748B;margin-left:8px;">Product &amp; Support Intelligence</span>
+                <span class="brand-title" style="font-size:1.15rem;font-weight:800;color:#111827;">Groww Pulse</span>
+                <span style="font-size:12.5px;color:#6B7280;margin-left:8px;">Review Intelligence</span>
               </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
     with nav_r:
-        if st.button("Let's Try  →", type="primary", use_container_width=True, key="nav_try_btn"):
+        if st.button("Open Workspace", icon=":material/arrow_forward:", type="primary", use_container_width=True, key="nav_try_btn"):
             _ensure_pipeline_loaded()
             st.session_state.page = "workspace"
             st.session_state.show_uploader = False
             st.rerun()
 
-    st.markdown("<div style='height:18px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:26px;'></div>", unsafe_allow_html=True)
 
     # Hero Section
     hero_l, hero_r = st.columns([1.15, 0.95], gap="large", vertical_alignment="center")
     with hero_l:
         st.markdown(
-            """
-            <div class="anim-up">
-              <div class="hero-pill"><span class="live-dot"></span>Built for Product &amp; Support Teams</div>
+            f"""
+            <div class="fade-in">
+              <div class="eyebrow">Product &amp; Support Operations</div>
               <h1 class="hero-title">
-                Turn Customer Reviews into <span class="hero-gradient-text">Clear Updates &amp; Support Answers</span>
+                Turn Customer Reviews into Clear Updates &amp; Support Answers
               </h1>
               <p class="hero-sub">
-                Stop sifting through hundreds of app reviews by hand. Upload any review CSV to uncover top friction themes, catch recurring fee misunderstandings, and draft verified customer replies—with your approval before anything is saved.
+                Upload any customer feedback CSV to uncover top friction themes, surface recurring fee misunderstandings, and draft source-backed customer replies—with human sign-off before anything is saved.
               </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        cta1, cta2 = st.columns(2, gap="small")
+        cta1, cta2, _ = st.columns([1.05, 1.05, 0.5], gap="small")
         with cta1:
-            if st.button("🚀 Let's Try Live Demo", type="primary", use_container_width=True, key="hero_demo_btn"):
+            if st.button("Try Live Demo", icon=":material/play_arrow:", type="primary", use_container_width=True, key="hero_demo_btn"):
                 _ensure_pipeline_loaded()
                 st.session_state.page = "workspace"
                 st.session_state.show_uploader = False
                 st.rerun()
         with cta2:
-            if st.button("📤 Upload Your Reviews CSV", use_container_width=True, key="hero_upload_btn"):
+            if st.button("Upload CSV", icon=":material/upload_file:", use_container_width=True, key="hero_upload_btn"):
                 _ensure_pipeline_loaded()
                 st.session_state.page = "workspace"
                 st.session_state.show_uploader = True
                 st.rerun()
 
         st.markdown(
-            "<div style='margin-top:10px;font-size:12.5px;color:#64748B;'>No login required &bull; Works with Play Store, App Store, or Support CSVs &bull; Private per-session workspace</div>",
+            "<div style='margin-top:12px;font-size:12.5px;color:#6B7280;'>No sign-in required &middot; Works with App Store, Play Store, or Support CSVs &middot; Isolated per session</div>",
             unsafe_allow_html=True,
         )
 
     with hero_r:
         st.markdown(
             """
-            <div class="preview-shell float-card">
-              <div class="shimmer-bar"></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                <span style="font-size:12px;font-weight:800;color:#0F172A;">WEEKLY SNAPSHOT PREVIEW</span>
-                <span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;">Ready in Seconds</span>
+            <div class="preview-card fade-in d1">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #F3F4F6;margin-bottom:12px;">
+                <span style="font-size:12px;font-weight:700;color:#111827;letter-spacing:0.03em;">WEEKLY OUTPUT SUMMARY</span>
+                <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;">Automated</span>
               </div>
-              <div class="mini-row">
+              <div class="preview-row">
                 <div>
-                  <div style="font-size:11px;font-weight:700;color:#64748B;">TOP THEME DETECTED</div>
-                  <div style="font-size:13.5px;font-weight:700;color:#0F172A;">Fee &amp; Exit Load Transparency</div>
+                  <div style="font-size:11px;font-weight:600;color:#6B7280;">TOP FRICTION THEME</div>
+                  <div style="font-size:13.5px;font-weight:600;color:#111827;">Fee &amp; Exit Load Transparency</div>
                 </div>
-                <span style="font-size:14px;font-weight:800;color:#00A87E;">50% share</span>
+                <span style="font-size:13.5px;font-weight:700;color:#00B386;">50%</span>
               </div>
-              <div class="mini-row">
+              <div class="preview-row">
                 <div>
-                  <div style="font-size:11px;font-weight:700;color:#64748B;">WEEKLY PRODUCT PULSE</div>
-                  <div style="font-size:13.5px;font-weight:700;color:#0F172A;">Top 3 themes + 3 quotes + 3 actions</div>
+                  <div style="font-size:11px;font-weight:600;color:#6B7280;">INTERNAL BRIEF</div>
+                  <div style="font-size:13.5px;font-weight:600;color:#111827;">Top 3 themes + 3 quotes + 3 actions</div>
                 </div>
-                <span style="font-size:12px;font-weight:700;color:#047857;">&le;250 words</span>
+                <span style="font-size:12px;font-weight:600;color:#374151;">&le;250 words</span>
               </div>
-              <div class="mini-row" style="margin-bottom:0;">
+              <div class="preview-row" style="margin-bottom:0;">
                 <div>
-                  <div style="font-size:11px;font-weight:700;color:#64748B;">SAFE HUMAN SIGN-OFF</div>
-                  <div style="font-size:13.5px;font-weight:700;color:#0F172A;">Notes Entry + Gmail Draft</div>
+                  <div style="font-size:11px;font-weight:600;color:#6B7280;">HUMAN APPROVAL</div>
+                  <div style="font-size:13.5px;font-weight:600;color:#111827;">Notes Entry + Gmail Draft</div>
                 </div>
-                <span style="background:#EEF2FF;color:#4338CA;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">No Auto-Send</span>
+                <span style="background:#F3F4F6;color:#374151;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;">No Auto-Send</span>
               </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown("<div style='height:34px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:42px;'></div>", unsafe_allow_html=True)
 
-    # How It Works Section
+    # How It Works
     st.markdown(
         """
-        <div class="anim-up delay-1" style="text-align:center;margin-bottom:18px;">
-          <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:#00A87E;text-transform:uppercase;">How It Helps Your Team</div>
-          <h2 style="font-size:1.65rem;font-weight:800;color:#0F172A;margin:4px 0;">From Raw Feedback to Approved Action in 3 Steps</h2>
+        <div class="fade-in d1" style="margin-bottom:16px;">
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;color:#6B7280;text-transform:uppercase;">Workflow</div>
+          <h2 style="font-size:1.45rem;font-weight:800;color:#111827;margin:4px 0 0 0;">How it helps your team in three steps</h2>
         </div>
         """,
         unsafe_allow_html=True,
@@ -479,12 +447,12 @@ if st.session_state.page == "home":
     s1, s2, s3 = st.columns(3, gap="medium")
     with s1:
         st.markdown(
-            """
-            <div class="step-card anim-up delay-2">
-              <div class="step-num-badge">01</div>
-              <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;color:#0F172A;">Upload Any Reviews CSV</h3>
-              <p style="font-size:13.5px;color:#475569;line-height:1.55;margin:0;">
-                Drop your Play Store, App Store, or customer feedback CSV—or click <strong>Let's Try Live Demo</strong> to test instantly with 10 weeks of Groww reviews.
+            f"""
+            <div class="step-card fade-in d1">
+              <div class="icon-box">{SVG_ICONS['upload']}</div>
+              <h3 style="font-size:15.5px;font-weight:700;margin:0 0 6px 0;color:#111827;">1. Upload Reviews CSV</h3>
+              <p style="font-size:13.5px;color:#4B5563;line-height:1.55;margin:0;">
+                Upload Play Store, App Store, or customer feedback exports—or start immediately with the built-in 10-week Groww dataset.
               </p>
             </div>
             """,
@@ -492,12 +460,12 @@ if st.session_state.page == "home":
         )
     with s2:
         st.markdown(
-            """
-            <div class="step-card anim-up delay-3">
-              <div class="step-num-badge">02</div>
-              <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;color:#0F172A;">Spot Themes &amp; Fee Confusion</h3>
-              <p style="font-size:13.5px;color:#475569;line-height:1.55;margin:0;">
-                Automatically clusters top pain points, pulls 3 real customer quotes, and highlights the #1 misunderstood fee or billing charge.
+            f"""
+            <div class="step-card fade-in d2">
+              <div class="icon-box">{SVG_ICONS['sparkles']}</div>
+              <h3 style="font-size:15.5px;font-weight:700;margin:0 0 6px 0;color:#111827;">2. Surface Fee Confusion</h3>
+              <p style="font-size:13.5px;color:#4B5563;line-height:1.55;margin:0;">
+                Groups reviews into clear themes, selects real user quotes, and identifies recurring billing or fee misunderstandings.
               </p>
             </div>
             """,
@@ -505,43 +473,12 @@ if st.session_state.page == "home":
         )
     with s3:
         st.markdown(
-            """
-            <div class="step-card anim-up delay-4">
-              <div class="step-num-badge">03</div>
-              <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;color:#0F172A;">Approve Brief &amp; Support Draft</h3>
-              <p style="font-size:13.5px;color:#475569;line-height:1.55;margin:0;">
-                Creates a crisp &le;250-word Product Pulse and a source-backed Support macro. You review and approve before saving Notes or an Email Draft.
-              </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("<div style='height:26px;'></div>", unsafe_allow_html=True)
-
-    # Who Uses It
-    w1, w2 = st.columns(2, gap="medium")
-    with w1:
-        st.markdown(
-            """
-            <div class="biz-panel anim-up delay-3">
-              <div class="panel-kicker">For Product Managers</div>
-              <div class="panel-title">Weekly Customer Pulse Without Manual Tagging</div>
-              <p style="font-size:13.5px;color:#475569;line-height:1.55;margin:0;">
-                Get ranked issue themes, verbatim user voices, and 3 concrete product improvement ideas ready to share in weekly leadership reviews.
-              </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with w2:
-        st.markdown(
-            """
-            <div class="biz-panel anim-up delay-4">
-              <div class="panel-kicker" style="color:#4F46E5;">For Support Leads</div>
-              <div class="panel-title">Facts-Only Replies Linked to Official Policies</div>
-              <p style="font-size:13.5px;color:#475569;line-height:1.55;margin:0;">
-                Turn recurring billing confusion into clear, neutral 6-bullet explanations with verified help links—staged safely as a draft, never auto-sent.
+            f"""
+            <div class="step-card fade-in d3">
+              <div class="icon-box">{SVG_ICONS['shield']}</div>
+              <h3 style="font-size:15.5px;font-weight:700;margin:0 0 6px 0;color:#111827;">3. Approve &amp; Save Drafts</h3>
+              <p style="font-size:13.5px;color:#4B5563;line-height:1.55;margin:0;">
+                Drafts a concise internal update and a neutral, source-backed Support macro. Nothing saves or drafts without your approval.
               </p>
             </div>
             """,
@@ -555,19 +492,18 @@ if st.session_state.page == "home":
 else:
     _ensure_pipeline_loaded()
 
-    # Top Workspace Header
-    wh_l, wh_r = st.columns([3.7, 1.0], vertical_alignment="center")
+    wh_l, wh_r = st.columns([4.0, 1.0], vertical_alignment="center")
     with wh_l:
         st.markdown(
-            """
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div class="logo-mark">G</div>
+            f"""
+            <div style="display:flex;align-items:center;gap:11px;">
+              <div class="logo-mark">{SVG_ICONS['logo']}</div>
               <div>
-                <div class="brand-title" style="font-size:1.25rem;font-weight:800;color:#0F172A;">
+                <div class="brand-title" style="font-size:1.2rem;font-weight:800;color:#111827;">
                   Groww Pulse Workspace
                 </div>
-                <div style="font-size:0.84rem;color:#64748B;">
-                  Upload reviews, inspect customer themes, and approve your team brief &amp; support draft
+                <div style="font-size:0.84rem;color:#6B7280;">
+                  Analyze customer reviews, review generated briefs, and approve team outputs
                 </div>
               </div>
             </div>
@@ -575,12 +511,11 @@ else:
             unsafe_allow_html=True,
         )
     with wh_r:
-        if st.button("← Back to Home", use_container_width=True, key="back_home_btn"):
+        if st.button("Back to Home", icon=":material/arrow_back:", use_container_width=True, key="back_home_btn"):
             st.session_state.page = "home"
             st.session_state.dev_mode = False
             st.rerun()
 
-    # Prominent Upload & Data Source Section
     p = st.session_state.pipeline_data
     mcp = st.session_state.mcp_proposal
     fee = p["step1_intelligence"]["fee_detection"]
@@ -591,60 +526,61 @@ else:
     is_approved = st.session_state.mcp_execution is not None
 
     dataset_badge = (
-        f"Uploaded File: {html.escape(st.session_state.dataset_label)}"
+        f"Uploaded: {html.escape(st.session_state.dataset_label)}"
         if st.session_state.is_custom_csv
-        else f"Demo Dataset: {html.escape(st.session_state.dataset_label)}"
+        else f"Demo: {html.escape(st.session_state.dataset_label)}"
     )
     st.markdown(
         f"""
-        <div class="data-strip anim-up">
-          <div>
-            <span style="font-size:12px;font-weight:700;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:3px 10px;border-radius:999px;margin-right:8px;">Active Data</span>
-            <strong style="font-size:13.5px;color:#0F172A;">{dataset_badge}</strong>
-            <span style="font-size:12.5px;color:#64748B;margin-left:8px;">({p['meta']['analyzed_reviews_count']} reviews &bull; {p['meta']['date_range']['start']} to {p['meta']['date_range']['end']})</span>
+        <div class="data-strip fade-in">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="color:#4B5563;">{SVG_ICONS['file']}</span>
+            <strong style="font-size:13px;color:#111827;">{dataset_badge}</strong>
+            <span style="font-size:12.5px;color:#6B7280;">&middot; {p['meta']['analyzed_reviews_count']} reviews ({p['meta']['date_range']['start']} to {p['meta']['date_range']['end']})</span>
           </div>
-          <div style="font-size:12px;color:#64748B;">Want to analyze your own file? Open the uploader below &darr;</div>
+          <span style="font-size:12px;color:#6B7280;">Upload a different CSV below</span>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    with st.expander("📤 Upload Your Own Reviews CSV (or Download Sample Template)", expanded=st.session_state.show_uploader):
+    with st.expander("Upload Your Own Reviews CSV (or Download Sample Template)", icon=":material/upload_file:", expanded=st.session_state.show_uploader):
         u1, u2 = st.columns([1.4, 1], gap="medium")
         with u1:
             uploaded_csv = st.file_uploader(
-                "Drop any customer reviews CSV file here",
+                "Select a customer reviews CSV file",
                 type=["csv"],
                 key="ws_csv_uploader",
             )
             mf_filter = st.toggle(
-                "Focus on Mutual Fund reviews (automatically uses all rows if none match)",
+                "Focus on Mutual Fund reviews (uses all rows if none match)",
                 value=True,
                 key="ws_mf_toggle",
             )
         with u2:
             st.markdown(
-                "**CSV Format Guide**\n"
+                "**Expected CSV Format**\n"
                 "- **Required column:** `review_text` *(or `review`, `comment`, `feedback`, `content`)*\n"
                 "- **Optional columns:** `review_date`, `star_rating`, `thumbs_up`, `source`"
             )
             st.download_button(
-                "⬇️ Download Sample CSV Template",
+                "Download Sample CSV",
                 data=DEFAULT_REVIEWS_CSV.read_bytes(),
                 file_name="groww_reviews_sample.csv",
                 mime="text/csv",
+                icon=":material/download:",
                 use_container_width=True,
             )
 
         b_run, b_reset = st.columns([1, 1])
         with b_run:
-            if st.button("🚀 Analyze Uploaded CSV", type="primary", use_container_width=True, key="ws_analyze_btn"):
+            if st.button("Analyze Uploaded CSV", icon=":material/play_arrow:", type="primary", use_container_width=True, key="ws_analyze_btn"):
                 if uploaded_csv is None:
-                    st.warning("Please choose a `.csv` file above first, or use the pre-loaded Demo Dataset.")
+                    st.warning("Select a `.csv` file above first, or continue with the pre-loaded demo dataset.")
                 else:
                     try:
                         raw_txt = uploaded_csv.getvalue().decode("utf-8", errors="replace")
-                        with st.spinner("Analyzing your reviews..."):
+                        with st.spinner("Analyzing reviews..."):
                             new_res = run_intelligence_pipeline(
                                 csv_text=raw_txt,
                                 mf_only=mf_filter,
@@ -662,7 +598,7 @@ else:
                     except ValueError as err:
                         st.error(str(err))
         with b_reset:
-            if st.button("🔄 Reset to 10-Week Groww Demo", use_container_width=True, key="ws_reset_btn"):
+            if st.button("Reset to Demo Data", icon=":material/refresh:", use_container_width=True, key="ws_reset_btn"):
                 demo_res = run_intelligence_pipeline(
                     csv_text=None,
                     mf_only=True,
@@ -678,7 +614,6 @@ else:
                 st.session_state.show_uploader = False
                 st.rerun()
 
-    # Dynamic Key Finding & Summary Cards
     if not st.session_state.dev_mode:
         fee_short = _short_fee_label(fee)
         if fee.get("identified"):
@@ -694,7 +629,7 @@ else:
             )
 
         st.markdown(
-            f'<div class="insight-banner anim-up"><strong>Key Finding:</strong> {finding_text}</div>',
+            f'<div class="finding-box fade-in"><span style="color:#00B386;margin-top:2px;">{SVG_ICONS["info"]}</span><div><strong>Key Finding:</strong> {finding_text}</div></div>',
             unsafe_allow_html=True,
         )
 
@@ -710,17 +645,17 @@ else:
             )
         with k2:
             st.markdown(
-                f"""<div class="kpi-card" style="border-color:#FDE68A;">
-                  <div class="kpi-label" style="color:#B45309;">Top Fee Confusion</div>
+                f"""<div class="kpi-card">
+                  <div class="kpi-label">Primary Fee Confusion</div>
                   <div class="kpi-value">{html.escape(fee_short)}</div>
-                  <div class="kpi-sub">{fee['mention_count']} mentions &bull; {fee.get('thumbs_up_impact', 0)} helpful votes</div>
+                  <div class="kpi-sub">{fee['mention_count']} mentions &middot; {fee.get('thumbs_up_impact', 0)} helpful votes</div>
                 </div>""",
                 unsafe_allow_html=True,
             )
         with k3:
-            st_word = "Approved & Saved" if is_approved else "Ready to Approve"
-            st_col = "#00A87E" if is_approved else "#D97706"
-            st_sub = "Notes & Email Draft ready in Tab 2" if is_approved else "Review & sign off in Tab 2"
+            st_word = "Approved" if is_approved else "Pending Review"
+            st_col = "#00B386" if is_approved else "#B45309"
+            st_sub = "Notes & Email Draft ready" if is_approved else "Sign off in Outputs & Approval"
             st.markdown(
                 f"""<div class="kpi-card">
                   <div class="kpi-label">Approval Status</div>
@@ -734,8 +669,8 @@ else:
 
         tab_insights, tab_approve = st.tabs(
             [
-                "📊 1. Customer Insights",
-                "📝 2. Review Outputs & Approve",
+                "1. Customer Insights",
+                "2. Outputs & Approval",
             ]
         )
 
@@ -743,8 +678,8 @@ else:
             c_chart, c_quotes = st.columns([1.1, 1], gap="large")
             with c_chart:
                 st.markdown(
-                    """<div class="biz-panel">
-                      <div class="panel-kicker">Where Friction Happens</div>
+                    """<div class="panel">
+                      <div class="panel-kicker">Theme Distribution</div>
                       <div class="panel-title">Top Themes by Review Volume</div>
                     """,
                     unsafe_allow_html=True,
@@ -763,41 +698,44 @@ else:
                 )
                 chart = (
                     alt.Chart(chart_df)
-                    .mark_bar(cornerRadiusTopRight=8, cornerRadiusBottomRight=8, height=28)
+                    .mark_bar(cornerRadiusTopRight=6, cornerRadiusBottomRight=6, height=26)
                     .encode(
-                        x=alt.X("Reviews:Q", title="Number of Reviews"),
+                        x=alt.X("Reviews:Q", title="Reviews"),
                         y=alt.Y("Theme:N", sort="-x", title=None, axis=alt.Axis(labelLimit=220, labelFontSize=12)),
                         color=alt.Color(
                             "Priority:N",
-                            scale=alt.Scale(domain=["Top 3 Focus", "Other"], range=["#00D09C", "#CBD5E1"]),
+                            scale=alt.Scale(domain=["Top 3 Focus", "Other"], range=["#00B386", "#D1D5DB"]),
                             legend=alt.Legend(orient="top", title=None),
                         ),
                         tooltip=["Theme", "Reviews", "Share %", "Avg Rating"],
                     )
                     .properties(height=230)
                     .configure_view(strokeWidth=0)
-                    .configure_axis(gridColor="#F1F5F9", domainColor="#E2E8F0", labelColor="#334155")
+                    .configure_axis(gridColor="#F3F4F6", domainColor="#E5E7EB", labelColor="#374151")
                 )
                 st.altair_chart(chart, use_container_width=True)
                 st.markdown("</div>", unsafe_allow_html=True)
 
             with c_quotes:
                 st.markdown(
-                    """<div class="biz-panel">
+                    """<div class="panel">
                       <div class="panel-kicker">Voice of Customer</div>
-                      <div class="panel-title">3 Real User Quotes</div>
+                      <div class="panel-title">3 Verbatim User Quotes</div>
                     """,
                     unsafe_allow_html=True,
                 )
                 for q in p["step1_intelligence"]["quotes"]:
                     stars = "★" * q["rating"] + "☆" * (5 - q["rating"])
                     st.markdown(
-                        f"""<div class="voice-card">
-                          <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
-                            <span style="font-weight:700;color:#0F172A;">{html.escape(q['theme_name'])}</span>
-                            <span style="color:#F59E0B;font-weight:700;">{stars} <span style="color:#64748B;font-weight:500;">&bull; 👍 {q['thumbs_up']}</span></span>
+                        f"""<div class="quote-item">
+                          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:4px;">
+                            <span style="font-weight:600;color:#111827;">{html.escape(q['theme_name'])}</span>
+                            <span style="color:#D97706;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                              {stars}
+                              <span style="color:#6B7280;display:inline-flex;align-items:center;gap:3px;">{SVG_ICONS['thumbs']} {q['thumbs_up']}</span>
+                            </span>
                           </div>
-                          <div style="font-size:13px;color:#1E293B;line-height:1.45;">"{html.escape(q['quote'])}"</div>
+                          <div style="font-size:13px;color:#374151;line-height:1.48;">"{html.escape(q['quote'])}"</div>
                         </div>""",
                         unsafe_allow_html=True,
                     )
@@ -807,14 +745,14 @@ else:
             col_outputs, col_signoff = st.columns([1.35, 1], gap="large")
             with col_outputs:
                 st.markdown(
-                    f"""<div class="biz-panel" style="margin-bottom:14px;">
+                    f"""<div class="panel" style="margin-bottom:14px;">
                       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
                         <div>
                           <div class="panel-kicker">Internal Brief</div>
                           <div class="panel-title">Weekly Product Pulse</div>
                         </div>
-                        <span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;">
-                          {pulse['word_count']} / 250 words &#10003;
+                        <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;">
+                          {pulse['word_count']} / 250 words
                         </span>
                       </div>
                     """,
@@ -822,22 +760,23 @@ else:
                 )
                 st.markdown(pulse["markdown"])
                 st.download_button(
-                    "⬇️ Download Weekly Pulse (.md)",
+                    "Download Weekly Pulse (.md)",
                     data=pulse["markdown"].encode("utf-8"),
                     file_name="weekly_product_pulse.md",
                     mime="text/markdown",
+                    icon=":material/download:",
                     use_container_width=True,
                 )
                 st.markdown("</div>", unsafe_allow_html=True)
 
                 st.markdown(
-                    f"""<div class="biz-panel">
+                    f"""<div class="panel">
                       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
                         <div>
-                          <div class="panel-kicker" style="color:#4F46E5;">Customer Support Answer</div>
+                          <div class="panel-kicker">Support Macro</div>
                           <div class="panel-title">{html.escape(explainer['title'])}</div>
                         </div>
-                        <span style="background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;">
+                        <span style="background:#F3F4F6;color:#374151;border:1px solid #E5E7EB;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;">
                           Last checked: {explainer['last_checked']}
                         </span>
                       </div>
@@ -848,13 +787,13 @@ else:
                     st.markdown(f"- {b}")
 
                 links_html = "".join(
-                    f'<a class="source-chip" href="{html.escape(l["url"])}" target="_blank">{html.escape(l["title"])} &#8599;</a>'
+                    f'<a class="source-link" href="{html.escape(l["url"])}" target="_blank">{html.escape(l["title"])} {SVG_ICONS["ext"]}</a>'
                     for l in explainer["source_links"]
                 )
                 st.markdown(
                     f"""
-                    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #E2E8F0;">
-                      <div style="font-size:11px;font-weight:700;color:#64748B;margin-bottom:4px;">VERIFIED OFFICIAL SOURCES</div>
+                    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F3F4F6;">
+                      <div style="font-size:11px;font-weight:600;color:#6B7280;margin-bottom:4px;">VERIFIED OFFICIAL SOURCES</div>
                       {links_html}
                     </div>
                     </div>
@@ -865,14 +804,14 @@ else:
             with col_signoff:
                 email_args = mcp["actions"]["create_email_draft"]["arguments"]
                 st.markdown(
-                    f"""<div class="biz-panel" style="border-color:#C7D2FE;">
-                      <div class="panel-kicker" style="color:#4F46E5;">Human Sign-Off</div>
+                    f"""<div class="panel">
+                      <div class="panel-kicker">Human Sign-Off</div>
                       <div class="panel-title">Approve &amp; Save Drafts</div>
-                      <p style="font-size:13px;color:#475569;margin-top:-4px;">
-                        Nothing is saved until you approve. Email drafts <strong>never auto-send</strong>.
+                      <p style="font-size:13px;color:#4B5563;margin-top:-4px;">
+                        Nothing is saved until you approve. Email drafts never auto-send.
                       </p>
-                      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:0.75rem;font-size:12.5px;color:#334155;margin-bottom:10px;">
-                        <div><strong>Email Subject:</strong> {html.escape(email_args['subject'])}</div>
+                      <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:0.75rem;font-size:12.5px;color:#374151;margin-bottom:10px;">
+                        <div><strong>Draft Subject:</strong> {html.escape(email_args['subject'])}</div>
                       </div>
                     """,
                     unsafe_allow_html=True,
@@ -882,11 +821,11 @@ else:
                 biz_email = st.checkbox("Create Email Draft (No Auto-Send)", value=True, key="biz_email_chk")
                 biz_approver = st.text_input("Approved By", value="Product & Support Lead", key="biz_approver")
 
-                with st.expander("✏️ Optional: Edit email text before saving"):
+                with st.expander("Edit email text before saving", icon=":material/edit_note:"):
                     edited_subj = st.text_input("Subject", value=email_args["subject"], key="biz_subj")
                     edited_body = st.text_area("Body", value=email_args["body"], height=200, key="biz_body")
 
-                if st.button("✅ Approve & Save Notes + Email Draft", type="primary", use_container_width=True, key="biz_approve_btn"):
+                if st.button("Approve & Save Drafts", icon=":material/check_circle:", type="primary", use_container_width=True, key="biz_approve_btn"):
                     exec_res = execute_approved_mcp(
                         proposal_id=mcp["proposal_id"],
                         approve_notes=biz_notes,
@@ -903,7 +842,7 @@ else:
                     st.rerun()
 
                 if is_approved:
-                    st.success("✅ Approved! Your Notes entry and Email Draft are ready below.")
+                    st.success("Approved. Your Notes entry and Email Draft are ready below.")
                     if st.session_state.session_notes_entry:
                         entry = st.session_state.session_notes_entry
                         notes_md_text = (
@@ -913,18 +852,20 @@ else:
                             f"{entry['weekly_pulse']}\n"
                         )
                         st.download_button(
-                            "📄 Download Your Notes Entry (.md)",
+                            "Download Notes Entry (.md)",
                             data=notes_md_text.encode("utf-8"),
                             file_name="notes_doc.md",
                             mime="text/markdown",
+                            icon=":material/download:",
                             use_container_width=True,
                         )
                     if st.session_state.session_email_draft:
                         st.download_button(
-                            "✉️ Download Your Email Draft (.json)",
+                            "Download Email Draft (.json)",
                             data=json.dumps(st.session_state.session_email_draft, indent=2).encode("utf-8"),
                             file_name="email_draft.json",
                             mime="application/json",
+                            icon=":material/download:",
                             use_container_width=True,
                         )
                 st.markdown("</div>", unsafe_allow_html=True)
@@ -933,13 +874,13 @@ else:
     # TECHNICAL / EVALUATOR MODE (Toggled via quiet footer switch)
     # =======================================================================
     else:
-        st.info("🔧 **Engineering & Assignment Inspector Active** — Toggle off in the footer below to return to the customer-facing view.")
+        st.info("Engineering & Assignment Inspector Active — toggle off in the footer below to return to the business view.")
         dev_t1, dev_t2, dev_t3, dev_t4 = st.tabs(
             [
-                "🔍 RAG & Context Engineering",
-                "🛡️ MCP Schemas & Payloads",
-                "📊 Clustering & Fee Signals",
-                "🔗 n8n Workflow & Audit Log",
+                "RAG & Context Engineering",
+                "MCP Schemas & Payloads",
+                "Clustering & Fee Signals",
+                "n8n Workflow & Audit Log",
             ]
         )
 
@@ -953,7 +894,7 @@ else:
                     type="password",
                     placeholder="gsk_...",
                 )
-                if st.button("Re-run Pipeline with Current Key", type="primary"):
+                if st.button("Re-run Pipeline with Current Key", icon=":material/refresh:", type="primary"):
                     st.session_state.groq_api_key = new_groq.strip()
                     res = run_intelligence_pipeline(
                         csv_text=None,
@@ -984,7 +925,7 @@ else:
                 st.markdown("**Tool 2 Payload (`create_email_draft`, `auto_send: false`)**")
                 st.json(mcp["actions"]["create_email_draft"]["arguments"])
 
-            if st.button("Execute Approved MCP Tools (Dev Trigger)", type="primary"):
+            if st.button("Execute Approved MCP Tools", icon=":material/check_circle:", type="primary"):
                 exec_res = execute_approved_mcp(
                     proposal_id=mcp["proposal_id"],
                     approve_notes=True,
@@ -1010,7 +951,7 @@ else:
             st.subheader("n8n Cloud Workflow Integration")
             st.markdown(
                 "- Target n8n Workflow: `https://mohinisolanki.app.n8n.cloud/workflow/BbLq9tPcqpAKsuKD`\n"
-                "- Import `n8n/Groww_Review_Workflow_Complete.json` via `... → Import from File...` in n8n."
+                "- Import `n8n/Groww_Review_Workflow_Complete.json` via `... -> Import from File...` in n8n."
             )
             n8n_path = Path(__file__).resolve().parent / "n8n" / "Groww_Review_Workflow_Complete.json"
             if n8n_path.exists():
@@ -1019,6 +960,7 @@ else:
                     data=n8n_path.read_bytes(),
                     file_name="Groww_Review_Workflow_Complete.json",
                     mime="application/json",
+                    icon=":material/download:",
                 )
             st.subheader("MCP Audit Trail")
             persisted = get_persisted_state()
@@ -1029,9 +971,9 @@ else:
     st.divider()
     f_l, f_r = st.columns([3.2, 1.3])
     with f_l:
-        st.caption("Groww Pulse • Private per-session workspace • Drafts never auto-send without your approval")
+        st.caption("Groww Pulse · Private per-session workspace · Email drafts never auto-send without your approval")
     with f_r:
-        dev_toggle = st.toggle("🔧 Engineering Inspector", value=st.session_state.dev_mode, key="footer_dev_toggle")
+        dev_toggle = st.toggle("Engineering Inspector", value=st.session_state.dev_mode, key="footer_dev_toggle")
         if dev_toggle != st.session_state.dev_mode:
             st.session_state.dev_mode = dev_toggle
             st.rerun()
