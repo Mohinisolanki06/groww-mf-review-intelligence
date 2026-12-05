@@ -40,6 +40,17 @@ st.markdown(
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
       }
 
+      /* Hide default Streamlit chrome for a clean SaaS header */
+      header[data-testid="stHeader"],
+      [data-testid="stToolbar"],
+      [data-testid="stDecoration"],
+      [data-testid="stStatusWidget"],
+      #MainMenu,
+      footer {
+        display: none !important;
+        height: 0 !important;
+      }
+
       /* Clean canvas & spacing */
       .stApp {
         background: radial-gradient(circle at 12% 0%, rgba(0,208,156,0.08) 0%, transparent 42%),
@@ -47,7 +58,7 @@ st.markdown(
                     #F4F7FA;
       }
       .block-container {
-        padding-top: 3.5rem;
+        padding-top: 1.5rem;
         padding-bottom: 3rem;
         max-width: 1280px;
       }
