@@ -52,11 +52,11 @@ st.markdown(
         border: 1px solid rgba(148,163,184,0.16);
         border-radius: 14px;
         padding: 1rem 1.15rem;
-        height: 100%;
+        min-height: 118px;
       }
       .kpi-label { font-size: 12px; color: #94A3B8; font-weight: 600; }
-      .kpi-value { font-size: 24px; color: #F8FAFC; font-weight: 800; margin-top: 4px; }
-      .kpi-sub { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+      .kpi-value { font-size: 22px; color: #F8FAFC; font-weight: 800; margin-top: 6px; word-break: normal; overflow-wrap: break-word; }
+      .kpi-sub { font-size: 12px; color: #94A3B8; margin-top: 6px; }
       .theme-card {
         background: rgba(19, 27, 46, 0.88);
         border: 1px solid rgba(148,163,184,0.15);
@@ -204,28 +204,30 @@ with c2:
     st.markdown(
         f"""<div class="kpi-card">
           <div class="kpi-label">Themes Clustered</div>
-          <div class="kpi-value" style="color:#00D09C;">{len(p['step1_intelligence']['themes'])} Themes</div>
-          <div class="kpi-sub">Top 3 ranked by negative weight</div>
+          <div class="kpi-value" style="color:#00D09C;font-size:21px;">{len(p['step1_intelligence']['themes'])} Themes</div>
+          <div class="kpi-sub">Top 3 ranked by impact</div>
         </div>""",
         unsafe_allow_html=True,
     )
 with c3:
+    short_fee_card = fee['identified_fee_issue'].split('(')[0].strip()
     st.markdown(
         f"""<div class="kpi-card" style="border-color:rgba(245,158,11,0.38);">
           <div class="kpi-label" style="color:#FBBF24;">Detected Fee Confusion</div>
-          <div class="kpi-value" style="font-size:15px;line-height:1.35;">{fee['identified_fee_issue']}</div>
+          <div class="kpi-value" style="font-size:15px;line-height:1.3;">{short_fee_card}</div>
           <div class="kpi-sub" style="color:#FCD34D;">{fee['mention_count']} reviews • {fee['thumbs_up_impact']} helpful votes</div>
         </div>""",
         unsafe_allow_html=True,
     )
 with c4:
-    gate_status = "APPROVED & EXECUTED" if st.session_state.mcp_execution else "PENDING APPROVAL"
+    gate_status = "APPROVED" if st.session_state.mcp_execution else "PENDING"
     gate_color = "#00D09C" if st.session_state.mcp_execution else "#FBBF24"
+    gate_sub = f"Executed • {mcp['proposal_id']}" if st.session_state.mcp_execution else f"Awaiting Gate • {mcp['proposal_id']}"
     st.markdown(
         f"""<div class="kpi-card">
           <div class="kpi-label">MCP Approval Gate</div>
-          <div class="kpi-value" style="font-size:18px;color:{gate_color};">{gate_status}</div>
-          <div class="kpi-sub">Proposal ID: {mcp['proposal_id']}</div>
+          <div class="kpi-value" style="font-size:20px;color:{gate_color};">{gate_status}</div>
+          <div class="kpi-sub">{gate_sub}</div>
         </div>""",
         unsafe_allow_html=True,
     )
