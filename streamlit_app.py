@@ -418,7 +418,7 @@ def _short_fee_label(fee_det: dict) -> str:
 # PAGE 1: MINIMALIST SAAS HOMEPAGE
 # ===========================================================================
 if st.session_state.page == "home":
-    nav_l, nav_r = st.columns([4.0, 1.0], vertical_alignment="center")
+    nav_l, nav_r = st.columns([3.65, 1.35], vertical_alignment="center")
     with nav_l:
         st.markdown(
             f"""
@@ -482,13 +482,13 @@ if st.session_state.page == "home":
             """
             <div class="preview-card fade-in d1">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #F3F4F6;margin-bottom:12px;">
-                <div style="display:flex;align-items:center;gap:6px;">
+                <div style="display:flex;align-items:center;gap:6px;white-space:nowrap;">
                   <span style="width:8px;height:8px;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
                   <span style="width:8px;height:8px;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
                   <span style="width:8px;height:8px;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
-                  <span style="font-size:11.5px;font-weight:700;color:#6B7280;margin-left:6px;letter-spacing:0.04em;">WEEKLY PULSE PREVIEW</span>
+                  <span style="font-size:11px;font-weight:700;color:#6B7280;margin-left:4px;letter-spacing:0.04em;">WEEKLY PULSE</span>
                 </div>
-                <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;">249 / 250 words</span>
+                <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600;white-space:nowrap;flex-shrink:0;">249 / 250 words</span>
               </div>
 
               <div class="preview-row" style="display:block;">
