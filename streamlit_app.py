@@ -25,12 +25,12 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Modern Light Fintech CSS + Animations
+# Minimal, Calm Groww Fintech CSS + Smooth Animations
 # ---------------------------------------------------------------------------
 st.markdown(
     """
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
       html, body, [class*="css"] {
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -40,7 +40,7 @@ st.markdown(
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
       }
 
-      /* Hide default Streamlit chrome for a clean SaaS header */
+      /* Hide default Streamlit chrome */
       header[data-testid="stHeader"],
       [data-testid="stToolbar"],
       [data-testid="stDecoration"],
@@ -51,73 +51,51 @@ st.markdown(
         height: 0 !important;
       }
 
-      /* Clean canvas & spacing */
       .stApp {
-        background: radial-gradient(circle at 12% 0%, rgba(0,208,156,0.08) 0%, transparent 42%),
-                    radial-gradient(circle at 90% 8%, rgba(83,103,255,0.07) 0%, transparent 38%),
-                    #F4F7FA;
+        background: radial-gradient(circle at 10% 0%, rgba(0,208,156,0.07) 0%, transparent 40%),
+                    #F5F7FA;
       }
       .block-container {
         padding-top: 1.5rem;
         padding-bottom: 3rem;
-        max-width: 1280px;
+        max-width: 1180px;
       }
 
-      /* Keyframe animations */
       @keyframes fadeSlideUp {
-        0% { opacity: 0; transform: translateY(14px); }
+        0% { opacity: 0; transform: translateY(10px); }
         100% { opacity: 1; transform: translateY(0); }
       }
       @keyframes livePulse {
-        0% { box-shadow: 0 0 0 0 rgba(0, 208, 156, 0.55); }
-        70% { box-shadow: 0 0 0 8px rgba(0, 208, 156, 0); }
+        0% { box-shadow: 0 0 0 0 rgba(0, 208, 156, 0.5); }
+        70% { box-shadow: 0 0 0 7px rgba(0, 208, 156, 0); }
         100% { box-shadow: 0 0 0 0 rgba(0, 208, 156, 0); }
-      }
-      @keyframes shimmerBar {
-        0% { background-position: -200% 0; }
-        100% { background-position: 200% 0; }
       }
 
       .anim-card {
-        animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
       }
-      .anim-delay-1 { animation-delay: 0.05s; }
-      .anim-delay-2 { animation-delay: 0.12s; }
-      .anim-delay-3 { animation-delay: 0.19s; }
-      .anim-delay-4 { animation-delay: 0.26s; }
-
       .live-dot {
         display: inline-block;
-        width: 9px;
-        height: 9px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         background: #00D09C;
-        animation: livePulse 2s infinite;
+        animation: livePulse 2.2s infinite;
         margin-right: 6px;
       }
-
-      /* Top Executive Hero */
-      .exec-header {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 20px;
-        padding: 1.25rem 1.5rem;
-        box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.09);
-        margin-bottom: 1rem;
-      }
       .groww-logo-box {
-        width: 44px;
-        height: 44px;
+        width: 42px;
+        height: 42px;
         flex-shrink: 0;
-        border-radius: 13px;
+        border-radius: 12px;
         background: linear-gradient(135deg, #00D09C 0%, #5367FF 100%);
         color: #FFFFFF;
         font-weight: 800;
-        font-size: 20px;
+        font-size: 19px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 8px 18px -6px rgba(0, 208, 156, 0.55);
+        box-shadow: 0 8px 18px -6px rgba(0, 208, 156, 0.5);
       }
       .pill-live {
         display: inline-flex;
@@ -126,77 +104,44 @@ st.markdown(
         color: #047857;
         border: 1px solid #A7F3D0;
         border-radius: 999px;
-        padding: 4px 12px;
+        padding: 3px 11px;
         font-size: 12px;
         font-weight: 600;
       }
 
-      /* Animated Step Ribbon */
-      .stepper-wrap {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-        margin-bottom: 1.15rem;
-      }
-      @media (max-width: 900px) {
-        .stepper-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-      .step-chip {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+      /* 1-Line Insight Callout */
+      .insight-banner {
+        background: linear-gradient(90deg, #FFFFFF 0%, #F0FDF9 100%);
+        border: 1px solid #A7F3D0;
+        border-left: 5px solid #00D09C;
         border-radius: 14px;
-        padding: 0.7rem 0.9rem;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        padding: 0.95rem 1.25rem;
+        margin: 0.75rem 0 1rem 0;
+        font-size: 14.5px;
+        color: #0F172A;
+        box-shadow: 0 6px 18px -12px rgba(15, 23, 42, 0.1);
       }
-      .step-chip:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.16);
-      }
-      .step-chip-done {
-        border-color: #A7F3D0;
-        background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF9 100%);
-      }
-      .step-chip-pending {
-        border-color: #FDE68A;
-        background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
-      }
-      .step-num {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        font-size: 12px;
-        font-weight: 800;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-      .step-num-done { background: #00D09C; color: #FFFFFF; }
-      .step-num-pending { background: #F59E0B; color: #FFFFFF; }
 
-      /* KPI Cards */
+      /* 3 Spacious KPI Cards */
       .kpi-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         border-radius: 16px;
-        padding: 1.1rem 1.2rem;
-        min-height: 122px;
-        box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.08);
-        transition: transform 0.22s ease, box-shadow 0.22s ease;
+        padding: 1.05rem 1.25rem;
+        min-height: 110px;
+        box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
       .kpi-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 28px -14px rgba(15, 23, 42, 0.14);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.14);
       }
       .kpi-label {
-        font-size: 12px;
-        font-weight: 600;
+        font-size: 11.5px;
+        font-weight: 700;
         color: #64748B;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
       }
       .kpi-value {
         font-family: 'Plus Jakarta Sans', sans-serif;
@@ -204,22 +149,20 @@ st.markdown(
         font-weight: 800;
         color: #0F172A;
         margin-top: 6px;
-        line-height: 1.2;
       }
       .kpi-sub {
         font-size: 12.5px;
         color: #64748B;
-        margin-top: 6px;
+        margin-top: 4px;
       }
 
       /* White Content Panels */
       .biz-panel {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-radius: 18px;
+        border-radius: 16px;
         padding: 1.25rem 1.35rem;
-        box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
-        margin-bottom: 1rem;
+        box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.08);
       }
       .panel-kicker {
         font-size: 11px;
@@ -233,30 +176,16 @@ st.markdown(
         font-size: 17px;
         font-weight: 800;
         color: #0F172A;
-        margin: 2px 0 10px 0;
+        margin: 2px 0 12px 0;
       }
 
-      /* Customer Review Cards */
       .voice-card {
         background: #F8FAFC;
         border: 1px solid #E2E8F0;
         border-left: 4px solid #00D09C;
         border-radius: 12px;
-        padding: 0.85rem 1rem;
-        margin-bottom: 0.65rem;
-        transition: background 0.2s ease, transform 0.2s ease;
-      }
-      .voice-card:hover {
-        background: #FFFFFF;
-        transform: translateX(3px);
-      }
-
-      /* Support Explainer Bullet Box */
-      .help-card {
-        background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-        border: 1px solid #E2E8F0;
-        border-radius: 14px;
-        padding: 1rem 1.15rem;
+        padding: 0.9rem 1rem;
+        margin-bottom: 0.7rem;
       }
       .source-chip {
         display: inline-block;
@@ -273,38 +202,11 @@ st.markdown(
       }
       .source-chip:hover { background: #E0E7FF; }
 
-      /* Gmail Mockup Card */
-      .gmail-box {
-        background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 14px;
-        overflow: hidden;
-        box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.12);
-      }
-      .gmail-top {
-        background: #F1F5F9;
-        padding: 0.6rem 1rem;
-        border-bottom: 1px solid #E2E8F0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 12px;
-        font-weight: 700;
-        color: #334155;
-      }
-
-      /* Styled radio role switcher */
-      div[data-testid="stRadio"] > div {
-        background: #F1F5F9;
-        padding: 4px;
-        border-radius: 12px;
-        border: 1px solid #E2E8F0;
-        gap: 4px;
-      }
-      div[data-testid="stRadio"] label {
-        border-radius: 9px !important;
-        padding: 4px 12px !important;
-        font-weight: 600 !important;
+      /* Clean Tab Styling */
+      button[data-baseweb="tab"] {
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        padding: 10px 18px !important;
       }
     </style>
     """,
@@ -321,7 +223,9 @@ if "mcp_proposal" not in st.session_state:
 if "mcp_execution" not in st.session_state:
     st.session_state.mcp_execution = None
 if "uploaded_csv_name" not in st.session_state:
-    st.session_state.uploaded_csv_name = "groww_reviews_sample.csv (Built-in 10-Week Sample)"
+    st.session_state.uploaded_csv_name = "groww_reviews_sample.csv"
+if "dev_mode" not in st.session_state:
+    st.session_state.dev_mode = False
 
 try:
     default_secret = st.secrets.get("GROQ_API_KEY", "")
@@ -340,24 +244,33 @@ if st.session_state.pipeline_data is None:
     st.session_state.pipeline_data = initial_res
     st.session_state.mcp_proposal = prepare_mcp_proposals(initial_res)
 
+p = st.session_state.pipeline_data
+mcp = st.session_state.mcp_proposal
+fee = p["step1_intelligence"]["fee_detection"]
+pulse = p["step2_weekly_pulse"]
+explainer = p["step3_fee_explainer"]
+themes = p["step1_intelligence"]["themes"]
+top_theme = themes[0] if themes else {"theme_name": "N/A", "share_pct": 0}
+is_approved = st.session_state.mcp_execution is not None
+
 # ---------------------------------------------------------------------------
-# Top Executive Header + Role Toggle (Business Workspace vs Developer & RAG Lab)
+# Minimal Top Header
 # ---------------------------------------------------------------------------
-h_left, h_mid, h_right = st.columns([2.05, 1.35, 0.9], vertical_alignment="center")
+h_left, h_right = st.columns([3.8, 0.9], vertical_alignment="center")
 with h_left:
     st.markdown(
-        """
+        f"""
         <div style="display:flex;align-items:center;gap:14px;">
           <div class="groww-logo-box">G</div>
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span class="brand-title" style="font-size:1.38rem;font-weight:800;color:#0F172A;">
+              <span class="brand-title" style="font-size:1.35rem;font-weight:800;color:#0F172A;">
                 Groww Product &amp; Support Pulse
               </span>
-              <span class="pill-live"><span class="live-dot"></span>Live Insights Ready</span>
+              <span class="pill-live"><span class="live-dot"></span>{p['meta']['analyzed_reviews_count']} MF Reviews &bull; {p['meta']['date_range']['start']} to {p['meta']['date_range']['end']}</span>
             </div>
-            <div style="font-size:0.86rem;color:#475569;margin-top:2px;">
-              Turning raw Mutual Fund app reviews into weekly product priorities &amp; verified customer answers
+            <div style="font-size:0.86rem;color:#64748B;margin-top:2px;">
+              Weekly customer insights &amp; verified fee guidance for Product and Support teams
             </div>
           </div>
         </div>
@@ -365,23 +278,15 @@ with h_left:
         unsafe_allow_html=True,
     )
 
-with h_mid:
-    view_mode = st.radio(
-        "Workspace Mode",
-        options=["👔 Business Workspace", "🛠️ Developer & RAG Lab"],
-        horizontal=True,
-        label_visibility="collapsed",
-    )
-
 with h_right:
-    with st.popover("📂 Data CSV", use_container_width=True):
-        st.markdown("**Analyze Custom Reviews CSV**")
-        pop_file = st.file_uploader("Upload CSV", type=["csv"], key="top_csv_upload")
+    with st.popover("⚙️ Options", use_container_width=True):
+        st.markdown("**Upload Custom Reviews CSV**")
+        pop_file = st.file_uploader("Choose CSV", type=["csv"], key="top_csv_upload")
         pop_mf_only = st.toggle("Mutual Fund reviews only", value=True, key="top_mf_toggle")
         if st.button("Analyze Reviews", type="primary", use_container_width=True, key="top_run_btn"):
             csv_txt = pop_file.getvalue().decode("utf-8", errors="replace") if pop_file else None
             st.session_state.uploaded_csv_name = pop_file.name if pop_file else "groww_reviews_sample.csv"
-            with st.spinner("Analyzing customer reviews & verifying official Groww docs..."):
+            with st.spinner("Analyzing reviews..."):
                 res = run_intelligence_pipeline(
                     csv_text=csv_txt,
                     mf_only=pop_mf_only,
@@ -398,340 +303,265 @@ with h_right:
             mime="text/csv",
             use_container_width=True,
         )
-
-p = st.session_state.pipeline_data
-mcp = st.session_state.mcp_proposal
-fee = p["step1_intelligence"]["fee_detection"]
-pulse = p["step2_weekly_pulse"]
-explainer = p["step3_fee_explainer"]
-themes = p["step1_intelligence"]["themes"]
-top_theme = themes[0] if themes else {"theme_name": "N/A", "share_pct": 0}
-is_approved = st.session_state.mcp_execution is not None
-
-st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+        st.divider()
+        st.session_state.dev_mode = st.toggle(
+            "🛠️ Developer & RAG Lab",
+            value=st.session_state.dev_mode,
+            help="Switch to technical mode to inspect RAG chunks, MCP schemas, and n8n setup.",
+        )
 
 # ===========================================================================
-# VIEW 1: BUSINESS WORKSPACE (Default, Clean, Animated, Executive-Ready)
+# VIEW 1: CLEAN EXECUTIVE BUSINESS WORKSPACE (Default)
 # ===========================================================================
-if view_mode == "👔 Business Workspace":
-    # 1. Animated 4-Stage Progress Ribbon
-    step4_cls = "step-chip step-chip-done" if is_approved else "step-chip step-chip-pending"
-    step4_num_cls = "step-num step-num-done" if is_approved else "step-num step-num-pending"
-    step4_label = "Saved & Draft Ready" if is_approved else "Awaiting Your Approval"
-
+if not st.session_state.dev_mode:
+    # 1. Single-sentence Headline Takeaway
     st.markdown(
         f"""
-        <div class="stepper-wrap anim-card">
-          <div class="step-chip step-chip-done">
-            <span class="step-num step-num-done">&#10003;</span>
-            <div>
-              <div style="font-size:12.5px;font-weight:700;color:#0F172A;">1. Reviews Collected</div>
-              <div style="font-size:11px;color:#64748B;">{p['meta']['analyzed_reviews_count']} MF reviews ({p['meta']['date_range']['start']} &rarr; {p['meta']['date_range']['end']})</div>
-            </div>
-          </div>
-          <div class="step-chip step-chip-done">
-            <span class="step-num step-num-done">&#10003;</span>
-            <div>
-              <div style="font-size:12.5px;font-weight:700;color:#0F172A;">2. Themes &amp; Fee Signal</div>
-              <div style="font-size:11px;color:#64748B;">{len(themes)} themes • Exit Load confusion flagged</div>
-            </div>
-          </div>
-          <div class="step-chip step-chip-done">
-            <span class="step-num step-num-done">&#10003;</span>
-            <div>
-              <div style="font-size:12.5px;font-weight:700;color:#0F172A;">3. Brief &amp; Help Macro</div>
-              <div style="font-size:11px;color:#64748B;">{pulse['word_count']}-word Pulse &bull; {len(explainer['bullets'])} verified bullets</div>
-            </div>
-          </div>
-          <div class="{step4_cls}">
-            <span class="{step4_num_cls}">{"&#10003;" if is_approved else "4"}</span>
-            <div>
-              <div style="font-size:12.5px;font-weight:700;color:#0F172A;">4. Team Sign-Off</div>
-              <div style="font-size:11px;color:#64748B;">{step4_label}</div>
-            </div>
-          </div>
+        <div class="insight-banner anim-card">
+          <strong>This Week's Key Finding:</strong>
+          <strong>{top_theme['share_pct']}% of Mutual Fund complaints</strong> center on <strong>Exit Load surprises</strong>—customers see <em>"0% commission"</em> on Groww and don't expect AMC exit loads on redemptions, SIP installments, or switches.
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    # 2. Executive KPI Cards
-    k1, k2, k3, k4 = st.columns(4)
+    # 2. 3 Spacious Summary Cards
+    k1, k2, k3 = st.columns(3, gap="medium")
     with k1:
         st.markdown(
-            f"""<div class="kpi-card anim-card anim-delay-1">
-              <div class="kpi-label">Reviews Analyzed</div>
+            f"""<div class="kpi-card anim-card">
+              <div class="kpi-label">Customer Reviews</div>
               <div class="kpi-value">{p['meta']['analyzed_reviews_count']}</div>
-              <div class="kpi-sub">Last 10 weeks • App &amp; Play Store</div>
+              <div class="kpi-sub">App &amp; Play Store &bull; Last 10 weeks</div>
             </div>""",
             unsafe_allow_html=True,
         )
     with k2:
         st.markdown(
-            f"""<div class="kpi-card anim-card anim-delay-2">
-              <div class="kpi-label">Top Issue Volume</div>
-              <div class="kpi-value" style="color:#00A87E;">{top_theme['share_pct']}%</div>
-              <div class="kpi-sub">{top_theme['theme_name']}</div>
+            f"""<div class="kpi-card anim-card" style="border-color:#FDE68A;">
+              <div class="kpi-label" style="color:#B45309;">Top Fee Confusion</div>
+              <div class="kpi-value">Exit Load</div>
+              <div class="kpi-sub">{fee['mention_count']} mentions &bull; {fee['thumbs_up_impact']} helpful votes</div>
             </div>""",
             unsafe_allow_html=True,
         )
     with k3:
+        status_word = "Approved & Saved" if is_approved else "Ready to Approve"
+        status_color = "#00A87E" if is_approved else "#D97706"
+        status_sub = "Notes updated & Gmail draft created" if is_approved else "Review & confirm in Tab 3"
         st.markdown(
-            f"""<div class="kpi-card anim-card anim-delay-3" style="border-color:#FDE68A;">
-              <div class="kpi-label" style="color:#B45309;">Recurring Fee Confusion</div>
-              <div class="kpi-value" style="color:#0F172A;">Exit Load</div>
-              <div class="kpi-sub">{fee['mention_count']} reviews &bull; {fee['thumbs_up_impact']} helpful votes</div>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-    with k4:
-        badge_txt = "Approved" if is_approved else "Needs Review"
-        badge_col = "#00A87E" if is_approved else "#D97706"
-        badge_sub = "Notes saved & Gmail draft ready" if is_approved else "Review & approve below"
-        st.markdown(
-            f"""<div class="kpi-card anim-card anim-delay-4">
+            f"""<div class="kpi-card anim-card">
               <div class="kpi-label">Action Status</div>
-              <div class="kpi-value" style="color:{badge_col};">{badge_txt}</div>
-              <div class="kpi-sub">{badge_sub}</div>
+              <div class="kpi-value" style="color:{status_color};">{status_word}</div>
+              <div class="kpi-sub">{status_sub}</div>
             </div>""",
             unsafe_allow_html=True,
         )
 
-    st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
 
-    # 3. Visual Insights Row: Interactive Theme Chart + Real Customer Voices
-    col_chart, col_quotes = st.columns([1.15, 1], gap="large")
-
-    with col_chart:
-        st.markdown(
-            """<div class="biz-panel anim-card">
-              <div class="panel-kicker">Customer Sentiment Breakdown</div>
-              <div class="panel-title">Top Customer Themes by Review Volume</div>
-            """,
-            unsafe_allow_html=True,
-        )
-        chart_df = pd.DataFrame(
-            [
-                {
-                    "Theme": t["theme_name"],
-                    "Reviews": t["review_count"],
-                    "Share %": t["share_pct"],
-                    "Avg Rating": t["avg_rating"],
-                    "Priority": "Top 3 Priority" if i < 3 else "Other Theme",
-                }
-                for i, t in enumerate(themes)
-            ]
-        )
-        bar_chart = (
-            alt.Chart(chart_df)
-            .mark_bar(cornerRadiusTopRight=8, cornerRadiusBottomRight=8, height=28)
-            .encode(
-                x=alt.X("Reviews:Q", title="Number of Reviews"),
-                y=alt.Y("Theme:N", sort="-x", title=None, axis=alt.Axis(labelLimit=210, labelFontSize=12)),
-                color=alt.Color(
-                    "Priority:N",
-                    scale=alt.Scale(domain=["Top 3 Priority", "Other Theme"], range=["#00D09C", "#CBD5E1"]),
-                    legend=alt.Legend(orient="top", title=None),
-                ),
-                tooltip=["Theme", "Reviews", "Share %", "Avg Rating"],
-            )
-            .properties(height=230)
-            .configure_view(strokeWidth=0)
-            .configure_axis(gridColor="#F1F5F9", domainColor="#E2E8F0", labelColor="#334155")
-        )
-        st.altair_chart(bar_chart, use_container_width=True)
-        st.info(
-            "**Why users are confused:** Many investors see **\"0% Commission\"** on Groww and expect zero deductions on withdrawal—so AMC **Exit Loads**, **SIP FIFO installment aging**, and **fund switches** come as an unwelcome surprise."
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    with col_quotes:
-        st.markdown(
-            """<div class="biz-panel anim-card">
-              <div class="panel-kicker">Voice of Customer</div>
-              <div class="panel-title">3 Real User Quotes Driving This Week's Focus</div>
-            """,
-            unsafe_allow_html=True,
-        )
-        for q in p["step1_intelligence"]["quotes"]:
-            stars = "★" * q["rating"] + "☆" * (5 - q["rating"])
-            safe_quote = html.escape(q["quote"])
-            st.markdown(
-                f"""<div class="voice-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;">
-                    <span style="font-weight:700;color:#0F172A;">{html.escape(q['theme_name'])}</span>
-                    <span style="color:#F59E0B;font-weight:700;">{stars} <span style="color:#64748B;font-weight:500;">&bull; 👍 {q['thumbs_up']}</span></span>
-                  </div>
-                  <div style="font-size:13px;color:#1E293B;line-height:1.45;">"{safe_quote}"</div>
-                  <div style="font-size:11px;color:#64748B;margin-top:5px;">{html.escape(q['source'])} &bull; {html.escape(q['review_date'])}</div>
-                </div>""",
-                unsafe_allow_html=True,
-            )
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    # 4. Executive Brief & Customer Support Help Card
-    col_brief, col_support = st.columns(2, gap="large")
-
-    with col_brief:
-        st.markdown(
-            f"""<div class="biz-panel anim-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <div>
-                  <div class="panel-kicker">Internal Product Update</div>
-                  <div class="panel-title" style="margin-bottom:4px;">Weekly Product Pulse</div>
-                </div>
-                <span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;">
-                  {pulse['word_count']} / 250 words &#10003;
-                </span>
-              </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.markdown(pulse["markdown"])
-        st.download_button(
-            "⬇️ Download Weekly Pulse (.md)",
-            data=pulse["markdown"].encode("utf-8"),
-            file_name="weekly_product_pulse.md",
-            mime="text/markdown",
-            use_container_width=True,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    with col_support:
-        st.markdown(
-            f"""<div class="biz-panel anim-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <div>
-                  <div class="panel-kicker">Ready-to-Use Support Macro</div>
-                  <div class="panel-title" style="margin-bottom:4px;">{html.escape(explainer['title'])}</div>
-                </div>
-                <span style="background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;">
-                  Last checked: {explainer['last_checked']}
-                </span>
-              </div>
-              <div class="help-card">
-            """,
-            unsafe_allow_html=True,
-        )
-        for b in explainer["bullets"]:
-            st.markdown(f"- {b}")
-
-        links_html = "".join(
-            f'<a class="source-chip" href="{html.escape(l["url"])}" target="_blank">{html.escape(l["title"])} &#8599;</a>'
-            for l in explainer["source_links"]
-        )
-        st.markdown(
-            f"""
-              <div style="margin-top:10px;padding-top:8px;border-top:1px solid #E2E8F0;">
-                <div style="font-size:11.5px;font-weight:700;color:#64748B;margin-bottom:4px;">VERIFIED GROWW OFFICIAL SOURCES</div>
-                {links_html}
-              </div>
-              </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    # 5. Business-Friendly Approval & Send-to-Tools Section
-    st.markdown(
-        """<div class="biz-panel anim-card" style="border-color:#C7D2FE;">
-          <div class="panel-kicker" style="color:#4F46E5;">Human Approval Required</div>
-          <div class="panel-title">Review &amp; Approve Team Actions</div>
-          <p style="font-size:13px;color:#475569;margin-top:-4px;margin-bottom:12px;">
-            Nothing is saved to your team documents or Gmail Drafts until you review and approve below. Emails are <strong>never sent automatically</strong>.
-          </p>
-        """,
-        unsafe_allow_html=True,
+    # 3. Clean 3-Tab Progressive Flow (No Repetition, No Wall of Text)
+    tab_insights, tab_outputs, tab_approve = st.tabs(
+        [
+            "📊 1. Customer Insights",
+            "📝 2. Team Brief & Help Answer",
+            "✅ 3. Approve & Save",
+        ]
     )
 
-    a1, a2 = st.columns([1, 1.35], gap="large")
-    with a1:
-        biz_approve_notes = st.checkbox("Save entry to **Product Notes (Google Docs / Log)**", value=True, key="biz_notes_chk")
-        biz_approve_email = st.checkbox("Create **Gmail Draft** for Support & Product Leads", value=True, key="biz_email_chk")
-        biz_approver = st.text_input("Approved By", value="Product & Support Lead", key="biz_approver")
+    with tab_insights:
+        c_chart, c_quotes = st.columns([1.1, 1], gap="large")
+        with c_chart:
+            st.markdown(
+                """<div class="biz-panel">
+                  <div class="panel-kicker">Where Friction Happens</div>
+                  <div class="panel-title">Top Themes in Recent Reviews</div>
+                """,
+                unsafe_allow_html=True,
+            )
+            chart_df = pd.DataFrame(
+                [
+                    {
+                        "Theme": t["theme_name"],
+                        "Reviews": t["review_count"],
+                        "Share %": t["share_pct"],
+                        "Avg Rating": t["avg_rating"],
+                        "Group": "Top 3 Focus" if i < 3 else "Other",
+                    }
+                    for i, t in enumerate(themes)
+                ]
+            )
+            chart = (
+                alt.Chart(chart_df)
+                .mark_bar(cornerRadiusTopRight=8, cornerRadiusBottomRight=8, height=28)
+                .encode(
+                    x=alt.X("Reviews:Q", title="Reviews"),
+                    y=alt.Y("Theme:N", sort="-x", title=None, axis=alt.Axis(labelLimit=220, labelFontSize=12)),
+                    color=alt.Color(
+                        "Group:N",
+                        scale=alt.Scale(domain=["Top 3 Focus", "Other"], range=["#00D09C", "#CBD5E1"]),
+                        legend=alt.Legend(orient="top", title=None),
+                    ),
+                    tooltip=["Theme", "Reviews", "Share %", "Avg Rating"],
+                )
+                .properties(height=230)
+                .configure_view(strokeWidth=0)
+                .configure_axis(gridColor="#F1F5F9", domainColor="#E2E8F0", labelColor="#334155")
+            )
+            st.altair_chart(chart, use_container_width=True)
+            st.markdown("</div>", unsafe_allow_html=True)
 
+        with c_quotes:
+            st.markdown(
+                """<div class="biz-panel">
+                  <div class="panel-kicker">Voice of Customer</div>
+                  <div class="panel-title">3 Real User Quotes</div>
+                """,
+                unsafe_allow_html=True,
+            )
+            for q in p["step1_intelligence"]["quotes"]:
+                stars = "★" * q["rating"] + "☆" * (5 - q["rating"])
+                st.markdown(
+                    f"""<div class="voice-card">
+                      <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
+                        <span style="font-weight:700;color:#0F172A;">{html.escape(q['theme_name'])}</span>
+                        <span style="color:#F59E0B;font-weight:700;">{stars} <span style="color:#64748B;font-weight:500;">&bull; 👍 {q['thumbs_up']}</span></span>
+                      </div>
+                      <div style="font-size:13px;color:#1E293B;line-height:1.45;">"{html.escape(q['quote'])}"</div>
+                    </div>""",
+                    unsafe_allow_html=True,
+                )
+            st.markdown("</div>", unsafe_allow_html=True)
+
+    with tab_outputs:
+        col_b, col_s = st.columns(2, gap="large")
+        with col_b:
+            st.markdown(
+                f"""<div class="biz-panel">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                      <div class="panel-kicker">For Product Team</div>
+                      <div class="panel-title">Weekly Product Pulse</div>
+                    </div>
+                    <span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;">
+                      {pulse['word_count']} / 250 words &#10003;
+                    </span>
+                  </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.markdown(pulse["markdown"])
+            st.download_button(
+                "⬇️ Download Pulse (.md)",
+                data=pulse["markdown"].encode("utf-8"),
+                file_name="weekly_product_pulse.md",
+                mime="text/markdown",
+                use_container_width=True,
+            )
+            st.markdown("</div>", unsafe_allow_html=True)
+
+        with col_s:
+            st.markdown(
+                f"""<div class="biz-panel">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                    <div>
+                      <div class="panel-kicker">For Customer Support</div>
+                      <div class="panel-title">{html.escape(explainer['title'])}</div>
+                    </div>
+                    <span style="background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;">
+                      Last checked: {explainer['last_checked']}
+                    </span>
+                  </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            for b in explainer["bullets"]:
+                st.markdown(f"- {b}")
+
+            links_html = "".join(
+                f'<a class="source-chip" href="{html.escape(l["url"])}" target="_blank">{html.escape(l["title"])} &#8599;</a>'
+                for l in explainer["source_links"]
+            )
+            st.markdown(
+                f"""
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid #E2E8F0;">
+                  <div style="font-size:11px;font-weight:700;color:#64748B;margin-bottom:4px;">OFFICIAL GROWW SOURCES</div>
+                  {links_html}
+                </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    with tab_approve:
+        email_args = mcp["actions"]["create_email_draft"]["arguments"]
         st.markdown(
-            f"""<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.9rem;font-size:12.5px;color:#334155;margin-top:8px;">
-              <strong>What gets logged to Product Notes:</strong>
-              <ul style="margin:6px 0 0 16px;padding:0;">
-                <li>Date: <strong>{p['meta']['generated_date']}</strong></li>
-                <li>Top 3 Themes &amp; 249-word Weekly Pulse</li>
-                <li>Flagged Fee Issue: <strong>Exit Load Misunderstanding</strong></li>
-                <li>{len(explainer['bullets'])} verified explainer bullets + 2 Groww links</li>
-              </ul>
-            </div>""",
+            f"""<div class="biz-panel">
+              <div class="panel-kicker" style="color:#4F46E5;">Final Sign-Off</div>
+              <div class="panel-title">Save to Team Notes &amp; Create Gmail Draft</div>
+              <p style="font-size:13.5px;color:#475569;margin-top:-4px;">
+                Review what will be saved below. Your email is saved strictly as a <strong>Draft (never auto-sent)</strong>.
+              </p>
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:1rem;font-size:13px;color:#1E293B;margin-bottom:14px;">
+                <div><strong>1. Product Notes Entry:</strong> Logs {p['meta']['generated_date']} summary, top 3 themes, 249-word pulse, and Exit Load explainer.</div>
+                <div style="margin-top:6px;"><strong>2. Gmail Draft Subject:</strong> <code>{html.escape(email_args['subject'])}</code></div>
+              </div>
+            """,
             unsafe_allow_html=True,
         )
 
-        st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
+        c_left, c_right = st.columns(2)
+        with c_left:
+            biz_notes = st.checkbox("Save to Product Notes", value=True, key="biz_notes_chk")
+            biz_email = st.checkbox("Create Gmail Draft (No Auto-Send)", value=True, key="biz_email_chk")
+        with c_right:
+            biz_approver = st.text_input("Approved By", value="Product & Support Lead", key="biz_approver")
+
+        with st.expander("✏️ Optional: Edit email text before saving"):
+            edited_subj = st.text_input("Subject", value=email_args["subject"], key="biz_subj")
+            edited_body = st.text_area("Body", value=email_args["body"], height=220, key="biz_body")
+
         if st.button("✅ Approve & Save Notes + Email Draft", type="primary", use_container_width=True, key="biz_approve_btn"):
             exec_res = execute_approved_mcp(
                 proposal_id=mcp["proposal_id"],
-                approve_notes=biz_approve_notes,
-                approve_email=biz_approve_email,
-                edited_subject=st.session_state.get("biz_subj"),
-                edited_body=st.session_state.get("biz_body"),
+                approve_notes=biz_notes,
+                approve_email=biz_email,
+                edited_subject=edited_subj,
+                edited_body=edited_body,
                 reviewer_name=biz_approver,
             )
             st.session_state.mcp_execution = exec_res
             st.rerun()
 
-    with a2:
-        email_args = mcp["actions"]["create_email_draft"]["arguments"]
-        st.markdown(
-            """<div class="gmail-box">
-              <div class="gmail-top">
-                <span>✉️ Gmail Draft Preview</span>
-                <span style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:2px 8px;border-radius:999px;font-size:11px;">
-                  Draft Only &bull; No Auto-Send
-                </span>
-              </div>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-        st.text_input("Subject", value=email_args["subject"], key="biz_subj")
-        st.text_area("Email Body (Editable)", value=email_args["body"], height=230, key="biz_body")
-
-    if is_approved:
-        persisted = get_persisted_state()
-        st.success("✅ **Approved & Saved!** Entry appended to Product Notes and Email Draft created (not sent).")
-        out_c1, out_c2 = st.columns(2)
-        with out_c1:
-            if persisted["notes_md"]:
-                st.download_button(
-                    "📄 Download Saved Notes Entry (.md)",
-                    data=persisted["notes_md"].encode("utf-8"),
-                    file_name="notes_doc.md",
-                    mime="text/markdown",
-                    use_container_width=True,
-                )
-        with out_c2:
-            if persisted["email_draft"]:
-                st.download_button(
-                    "✉️ Download Saved Email Draft (.json)",
-                    data=json.dumps(persisted["email_draft"], indent=2).encode("utf-8"),
-                    file_name="email_draft.json",
-                    mime="application/json",
-                    use_container_width=True,
-                )
-    st.markdown("</div>", unsafe_allow_html=True)
+        if is_approved:
+            persisted = get_persisted_state()
+            st.success("✅ Saved! Entry added to Product Notes and Email Draft created (auto-send disabled).")
+            d1, d2 = st.columns(2)
+            with d1:
+                if persisted["notes_md"]:
+                    st.download_button(
+                        "📄 Download Notes Entry (.md)",
+                        data=persisted["notes_md"].encode("utf-8"),
+                        file_name="notes_doc.md",
+                        mime="text/markdown",
+                        use_container_width=True,
+                    )
+            with d2:
+                if persisted["email_draft"]:
+                    st.download_button(
+                        "✉️ Download Email Draft (.json)",
+                        data=json.dumps(persisted["email_draft"], indent=2).encode("utf-8"),
+                        file_name="email_draft.json",
+                        mime="application/json",
+                        use_container_width=True,
+                    )
+        st.markdown("</div>", unsafe_allow_html=True)
 
 # ===========================================================================
-# VIEW 2: DEVELOPER & RAG LAB (Technical Inspection, MCP Payloads & n8n)
+# VIEW 2: DEVELOPER & RAG LAB (Accessed via ⚙️ Options -> Developer & RAG Lab)
 # ===========================================================================
 else:
-    st.markdown(
-        """
-        <div class="biz-panel">
-          <div class="panel-kicker" style="color:#4F46E5;">Engineering &amp; QA Mode</div>
-          <div class="panel-title">Developer, RAG &amp; MCP Inspector</div>
-          <p style="font-size:13px;color:#475569;margin:0;">
-            Inspect clustering diagnostics, TF-IDF cosine similarity RAG chunks, optional Groq LLM synthesis, raw MCP JSON-RPC tool schemas, webhook dispatch, and n8n Cloud workflow export.
-          </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.info("🛠️ **Developer & RAG Lab Mode Active** — Toggle off in **⚙️ Options** (top-right) to return to the clean Business View.")
 
     dev_t1, dev_t2, dev_t3, dev_t4 = st.tabs(
         [
