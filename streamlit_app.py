@@ -36,6 +36,10 @@ SVG_ICONS = {
     "thumbs": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
     "ext": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
     "info": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    "check": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    "minus": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/></svg>',
+    "users": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    "layers": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
 }
 
 # ---------------------------------------------------------------------------
@@ -169,6 +173,82 @@ st.markdown(
         align-items: center;
         justify-content: center;
         margin-bottom: 12px;
+      }
+
+      /* Marketing Sections */
+      .hero-grid-bg {
+        background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
+        background-size: 22px 22px;
+        border-radius: 20px;
+        padding: 1.5rem 1.75rem;
+        border: 1px solid #ECEEF2;
+        background-color: #FFFFFF;
+      }
+      @keyframes growBar {
+        0% { width: 0%; }
+      }
+      .bar-track {
+        width: 100%;
+        height: 7px;
+        background: #F3F4F6;
+        border-radius: 99px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .bar-fill-green {
+        height: 100%;
+        background: #00B386;
+        border-radius: 99px;
+        animation: growBar 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .bar-fill-slate {
+        height: 100%;
+        background: #9CA3AF;
+        border-radius: 99px;
+        animation: growBar 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .stat-strip {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
+        padding: 1.15rem 1.4rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin: 24px 0 34px 0;
+      }
+      @media (max-width: 768px) {
+        .stat-strip { grid-template-columns: 1fr; }
+      }
+      .stat-item { padding-left: 12px; border-left: 1px solid #E5E7EB; }
+      .stat-item:first-child { padding-left: 0; border-left: none; }
+      .compare-card {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
+        padding: 1.35rem 1.4rem;
+        height: 100%;
+      }
+      .compare-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13.5px;
+        color: #374151;
+        margin-bottom: 10px;
+        line-height: 1.5;
+      }
+      .cta-dark-band {
+        background: #111827;
+        color: #FFFFFF;
+        border-radius: 16px;
+        padding: 2rem 2rem;
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
       }
 
       /* Workspace Elements */
@@ -402,41 +482,71 @@ if st.session_state.page == "home":
             """
             <div class="preview-card fade-in d1">
               <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #F3F4F6;margin-bottom:12px;">
-                <span style="font-size:12px;font-weight:700;color:#111827;letter-spacing:0.03em;">WEEKLY OUTPUT SUMMARY</span>
-                <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;">Automated</span>
-              </div>
-              <div class="preview-row">
-                <div>
-                  <div style="font-size:11px;font-weight:600;color:#6B7280;">TOP FRICTION THEME</div>
-                  <div style="font-size:13.5px;font-weight:600;color:#111827;">Fee &amp; Exit Load Transparency</div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
+                  <span style="width:8px;height:8px;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
+                  <span style="width:8px;height:8px;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
+                  <span style="font-size:11.5px;font-weight:700;color:#6B7280;margin-left:6px;letter-spacing:0.04em;">WEEKLY PULSE PREVIEW</span>
                 </div>
-                <span style="font-size:13.5px;font-weight:700;color:#00B386;">50%</span>
+                <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;">249 / 250 words</span>
               </div>
-              <div class="preview-row">
-                <div>
-                  <div style="font-size:11px;font-weight:600;color:#6B7280;">INTERNAL BRIEF</div>
-                  <div style="font-size:13.5px;font-weight:600;color:#111827;">Top 3 themes + 3 quotes + 3 actions</div>
+
+              <div class="preview-row" style="display:block;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12.5px;font-weight:600;color:#111827;">Fee &amp; Exit Load Transparency</span>
+                  <span style="font-size:12.5px;font-weight:700;color:#00B386;">50.0%</span>
                 </div>
-                <span style="font-size:12px;font-weight:600;color:#374151;">&le;250 words</span>
+                <div class="bar-track"><div class="bar-fill-green" style="width:78%;"></div></div>
               </div>
-              <div class="preview-row" style="margin-bottom:0;">
-                <div>
-                  <div style="font-size:11px;font-weight:600;color:#6B7280;">HUMAN APPROVAL</div>
-                  <div style="font-size:13.5px;font-weight:600;color:#111827;">Notes Entry + Gmail Draft</div>
+
+              <div class="preview-row" style="display:block;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12.5px;font-weight:600;color:#111827;">SIP Autopay &amp; Mandate Failures</span>
+                  <span style="font-size:12.5px;font-weight:600;color:#4B5563;">14.3%</span>
                 </div>
-                <span style="background:#F3F4F6;color:#374151;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;">No Auto-Send</span>
+                <div class="bar-track"><div class="bar-fill-slate" style="width:36%;"></div></div>
+              </div>
+
+              <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px;padding:0.8rem 0.95rem;margin-top:10px;">
+                <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Support Macro Drafted</div>
+                <div style="font-size:12.5px;color:#374151;line-height:1.45;">
+                  6 neutral facts explaining AMC Exit Load vs. Groww's 0% commission, backed by official Groww Help links.
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #E5E7EB;">
+                  <span style="font-size:11.5px;font-weight:600;color:#065F46;">Human Sign-Off Required</span>
+                  <span style="background:#FFFFFF;border:1px solid #E5E7EB;color:#374151;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;">Draft Only</span>
+                </div>
               </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown("<div style='height:42px;'></div>", unsafe_allow_html=True)
+    # Outcomes Strip
+    st.markdown(
+        """
+        <div class="stat-strip fade-in d1">
+          <div class="stat-item">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#111827;">Max 5 Themes</div>
+            <div style="font-size:12.5px;color:#6B7280;margin-top:2px;">Automatic clustering with top 3 ranked by customer impact</div>
+          </div>
+          <div class="stat-item">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#00B386;">&le; 250 Words</div>
+            <div style="font-size:12.5px;color:#6B7280;margin-top:2px;">Executive-ready weekly brief with verbatim customer quotes</div>
+          </div>
+          <div class="stat-item">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#111827;">Approval-Gated</div>
+            <div style="font-size:12.5px;color:#6B7280;margin-top:2px;">Nothing saves to Notes or Email Drafts without your sign-off</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     # How It Works
     st.markdown(
         """
-        <div class="fade-in d1" style="margin-bottom:16px;">
+        <div class="fade-in d1" style="margin-bottom:14px;">
           <div style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;color:#6B7280;text-transform:uppercase;">Workflow</div>
           <h2 style="font-size:1.45rem;font-weight:800;color:#111827;margin:4px 0 0 0;">How it helps your team in three steps</h2>
         </div>
@@ -452,7 +562,7 @@ if st.session_state.page == "home":
               <div class="icon-box">{SVG_ICONS['upload']}</div>
               <h3 style="font-size:15.5px;font-weight:700;margin:0 0 6px 0;color:#111827;">1. Upload Reviews CSV</h3>
               <p style="font-size:13.5px;color:#4B5563;line-height:1.55;margin:0;">
-                Upload Play Store, App Store, or customer feedback exports—or start immediately with the built-in 10-week Groww dataset.
+                Drop Play Store, App Store, or customer feedback exports—or start immediately with the built-in 10-week Groww dataset.
               </p>
             </div>
             """,
@@ -465,7 +575,7 @@ if st.session_state.page == "home":
               <div class="icon-box">{SVG_ICONS['sparkles']}</div>
               <h3 style="font-size:15.5px;font-weight:700;margin:0 0 6px 0;color:#111827;">2. Surface Fee Confusion</h3>
               <p style="font-size:13.5px;color:#4B5563;line-height:1.55;margin:0;">
-                Groups reviews into clear themes, selects real user quotes, and identifies recurring billing or fee misunderstandings.
+                Groups reviews into clear themes, selects 3 verbatim quotes, and pinpoints recurring Exit Load, Expense Ratio, or Stamp Duty confusion.
               </p>
             </div>
             """,
@@ -478,12 +588,94 @@ if st.session_state.page == "home":
               <div class="icon-box">{SVG_ICONS['shield']}</div>
               <h3 style="font-size:15.5px;font-weight:700;margin:0 0 6px 0;color:#111827;">3. Approve &amp; Save Drafts</h3>
               <p style="font-size:13.5px;color:#4B5563;line-height:1.55;margin:0;">
-                Drafts a concise internal update and a neutral, source-backed Support macro. Nothing saves or drafts without your approval.
+                Generates a concise team brief and a source-backed Support macro. You review and approve before saving Notes or an Email Draft.
               </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
+
+    st.markdown("<div style='height:28px;'></div>", unsafe_allow_html=True)
+
+    # Before vs After + Role Fit
+    st.markdown(
+        """
+        <div class="fade-in d1" style="margin-bottom:14px;">
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;color:#6B7280;text-transform:uppercase;">Why Teams Use Groww Pulse</div>
+          <h2 style="font-size:1.45rem;font-weight:800;color:#111827;margin:4px 0 0 0;">Built for Product Managers and Support Leads</h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    c_bef, c_aft = st.columns(2, gap="medium")
+    with c_bef:
+        st.markdown(
+            f"""
+            <div class="compare-card fade-in d2">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                <span class="icon-box" style="margin-bottom:0;">{SVG_ICONS['layers']}</span>
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;">Before</div>
+                  <div style="font-size:15.5px;font-weight:700;color:#111827;">Manual Review Triage</div>
+                </div>
+              </div>
+              <div class="compare-row"><span style="color:#9CA3AF;margin-top:2px;">{SVG_ICONS['minus']}</span><span>Hours spent reading raw 1-star and 2-star reviews every week</span></div>
+              <div class="compare-row"><span style="color:#9CA3AF;margin-top:2px;">{SVG_ICONS['minus']}</span><span>Fee misunderstandings buried under general app complaints</span></div>
+              <div class="compare-row" style="margin-bottom:0;"><span style="color:#9CA3AF;margin-top:2px;">{SVG_ICONS['minus']}</span><span>Inconsistent support explanations across tickets and macros</span></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with c_aft:
+        st.markdown(
+            f"""
+            <div class="compare-card fade-in d3" style="border-color:#D1FAE5;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                <span class="icon-box" style="margin-bottom:0;background:#ECFDF5;color:#00B386;">{SVG_ICONS['users']}</span>
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#065F46;text-transform:uppercase;">With Groww Pulse</div>
+                  <div style="font-size:15.5px;font-weight:700;color:#111827;">Product + Support Alignment</div>
+                </div>
+              </div>
+              <div class="compare-row"><span style="color:#00B386;margin-top:2px;">{SVG_ICONS['check']}</span><span>Weekly Product Pulse with top 3 themes, real quotes, and 3 action ideas</span></div>
+              <div class="compare-row"><span style="color:#00B386;margin-top:2px;">{SVG_ICONS['check']}</span><span>Neutral 6-bullet Fee Explainer linked to verified Groww help pages</span></div>
+              <div class="compare-row" style="margin-bottom:0;"><span style="color:#00B386;margin-top:2px;">{SVG_ICONS['check']}</span><span>Human-approved Notes entry and Gmail Draft (never auto-sent)</span></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    # Bottom Dark CTA Banner
+    st.markdown(
+        """
+        <div class="cta-dark-band fade-in d2">
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;font-weight:700;color:#FFFFFF;">
+              See it in action with real Mutual Fund reviews
+            </div>
+            <div style="font-size:13.5px;color:#D1D5DB;margin-top:4px;">
+              Explore the pre-loaded 10-week Groww demo or upload your own CSV file in seconds.
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
+    b_l, b_r, _ = st.columns([1.0, 1.0, 1.5], gap="small")
+    with b_l:
+        if st.button("Launch Live Demo", icon=":material/play_arrow:", type="primary", use_container_width=True, key="bot_demo_btn"):
+            _ensure_pipeline_loaded()
+            st.session_state.page = "workspace"
+            st.session_state.show_uploader = False
+            st.rerun()
+    with b_r:
+        if st.button("Upload Your CSV", icon=":material/upload_file:", use_container_width=True, key="bot_upload_btn"):
+            _ensure_pipeline_loaded()
+            st.session_state.page = "workspace"
+            st.session_state.show_uploader = True
+            st.rerun()
 
 
 # ===========================================================================
