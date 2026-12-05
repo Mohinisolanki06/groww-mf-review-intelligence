@@ -1,0 +1,13 @@
+review_id,review_date,star_rating,review_text,thumbs_up,source
+STD-201,2026-10-12,2,"I invested Rs 50,000 in a mutual fund lump sum on Groww, but units were allotted for Rs 49,997.50 due to stamp duty. Why wasn't stamp duty shown before payment?",68,Google Play Store
+STD-202,2026-10-16,2,"Confused about stamp duty being deducted on every monthly SIP installment! Groww says zero charges on mutual funds, so what is this 0.005% deduction?",92,Google Play Store
+STD-203,2026-10-21,1,"Is stamp duty charged when I sell/redeem mutual fund units too, or only on purchase? Support chat didn't give a clear answer.",55,App Store
+STD-204,2026-10-26,3,"UPI autopay mandate failed once during salary week, had to re-authorize my bank mandate for SIP.",31,Google Play Store
+STD-205,2026-10-31,2,"Why did my STP transfer between two mutual funds incur stamp duty again? Nobody explains statutory stamp duty rules on the confirm screen.",49,Google Play Store
+STD-206,2026-11-05,2,"My friend said Demat DP charges apply on mutual fund withdrawals, and I also saw stamp duty on purchase—please clarify what charges actually apply on Groww.",74,Google Play Store
+STD-207,2026-11-10,4,"Really smooth mutual fund SIP dashboard and goal planner. Just show the exact 0.005% stamp duty line item on the order summary.",27,App Store
+STD-208,2026-11-14,2,"Every dividend reinvestment in my mutual fund had tiny stamp duty cut. Why does government stamp duty apply to reinvestments?",41,Google Play Store
+STD-209,2026-11-19,3,"NAV allotment took 2 business days to reflect in portfolio after placing the mutual fund order before 3 PM.",22,Google Play Store
+STD-210,2026-11-24,2,"Automated support keeps looping FAQs when I ask about stamp duty vs Groww platform fees on my ELSS purchase.",61,Google Play Store
+STD-211,2026-11-28,5,"Super clean app for direct mutual funds and instant CAS portfolio import.",16,App Store
+STD-212,2026-12-02,2,"Please clarify stamp duty on mutual fund purchases vs zero redemption fees from Groww right on the checkout screen.",53,Google Play Store

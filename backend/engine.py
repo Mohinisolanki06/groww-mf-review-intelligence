@@ -448,6 +448,29 @@ Context:
 
     t1, t2, t3 = (top_3_themes + top_3_themes[:3])[:3]
     q_lines = "\n".join(f'> "{q["quote"]}" — *{q["review_id"]}*' for q in quotes[:3])
+    fee_key = fee_detection.get("fee_key", "none")
+
+    if fee_key == "expense_ratio":
+        obs_line = f"{fee_detection['mention_count']} reviews flag **expense ratio & TER** confusion. Users equate Direct 0% commission with zero scheme costs and miss that AMC expense ratios are adjusted daily in NAV."
+        actions_block = """1. Add an in-app tooltip explaining **Base vs Total Expense Ratio** and how AMC fees adjust daily in NAV.
+2. Clarify **"0% Groww Commission vs AMC Expense Ratio"** on scheme comparison and return cards.
+3. Upgrade the Support Bot to answer expense-ratio and NAV-impact questions directly."""
+    elif fee_key == "stamp_duty":
+        obs_line = f"{fee_detection['mention_count']} reviews flag unexpected **0.005% stamp duty** deductions on purchases, SIPs, and STPs. Users mistake statutory government duty for hidden Groww platform fees."
+        actions_block = """1. Display the **0.005% Government Stamp Duty** line item clearly on SIP, lump-sum, and STP checkout screens.
+2. Clarify in receipts that stamp duty applies **only on purchases**, never on mutual fund redemptions.
+3. Upgrade the Support Bot to distinguish statutory stamp duty from ₹0 Groww platform fees."""
+    elif fee_key == "none":
+        obs_line = "No recurring fee-related complaint was identified in this review batch. Friction centers on **UPI SIP autopay reliability, NAV cut-off/allotment clarity, and support resolution speed**."
+        actions_block = """1. Add real-time **UPI Autopay & Mandate status alerts** with one-tap retry before SIP due dates.
+2. Show clear **NAV cut-off & AMC allotment ETA milestones** on pending order screens.
+3. Escalate unresolved payment reconciliation tickets faster from the automated Support Bot."""
+    else:
+        obs_line = f"{fee_detection['mention_count']} reviews flag unexpected **exit load** deductions. Users equate Groww's \"0% commission\" messaging with zero redemption charges and miss SIP FIFO installment aging and scheme-switch exit load rules."
+        actions_block = """1. Add a real-time **Exit Load & FIFO Installment Calculator** directly on the Redeem/Switch confirmation slider before order submit.
+2. Clarify **"₹0 Groww Fee vs AMC Exit Load"** in plain language inside payout breakdowns and post-redemption receipts.
+3. Upgrade the Support Bot with **order-aware exit load & UPI mandate diagnostics** to cut 1-star escalations."""
+
     pulse = f"""### Groww MF Weekly Product Pulse ({date_range['start']} to {date_range['end']})
 
 **Top Themes ({total_analyzed} MF reviews)**
@@ -459,12 +482,10 @@ Context:
 {q_lines}
 
 **Key Observation**
-{fee_detection['mention_count']} reviews flag unexpected **exit load** deductions. Users equate Groww's "0% commission" messaging with zero redemption charges and miss SIP FIFO installment aging and scheme-switch exit load rules.
+{obs_line}
 
 **3 Product Team Action Ideas**
-1. Add a real-time **Exit Load & FIFO Installment Calculator** directly on the Redeem/Switch confirmation slider before order submit.
-2. Clarify **"₹0 Groww Fee vs AMC Exit Load"** in plain language inside payout breakdowns and post-redemption receipts.
-3. Upgrade the Support Bot with **order-aware exit load & UPI mandate diagnostics** to cut 1-star escalations."""
+{actions_block}"""
 
     pulse = _trim_pulse_to_250(pulse)
     return {
@@ -541,6 +562,14 @@ Retrieved Official Chunks:
             "Stamp duty is NOT deducted when you sell or redeem mutual fund units.",
             "Mutual funds held in Statement of Account (SoA) format on Groww incur ₹0 DP sell charges.",
             "Any applicable redemption deduction comes from AMC exit load rules or capital gains taxes, not Groww platform fees.",
+        ]
+    elif fee_key == "none":
+        title = "Groww Mutual Funds Pricing Overview (No Fee Issue Detected)"
+        bullets = [
+            "No recurring fee or charge misunderstanding was detected in the uploaded reviews.",
+            "Groww charges ₹0 account opening, ₹0 annual maintenance (AMC), and 0% commission on Direct Mutual Funds.",
+            "Groww does not charge platform transaction fees for buying, switching, or redeeming mutual fund units.",
+            "Scheme-specific AMC charges (such as Expense Ratio or Exit Load) and 0.005% purchase Stamp Duty depend on the AMC and statutory rules.",
         ]
     else:
         title = "Understanding Mutual Fund Exit Load on Groww"

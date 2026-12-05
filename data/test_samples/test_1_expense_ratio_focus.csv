@@ -1,0 +1,13 @@
+review_id,review_date,star_rating,review_text,thumbs_up,source
+EXP-101,2026-10-10,2,"Why are my mutual fund returns lower than the benchmark even after picking a Direct Plan on Groww? Nobody explains clearly how the AMC expense ratio is deducted from daily NAV.",54,Google Play Store
+EXP-102,2026-10-14,2,"App shows 0% commission on mutual funds, so why is there still a 0.65% expense ratio listed on the fund page? Is Groww charging this or the fund house?",71,Google Play Store
+EXP-103,2026-10-19,1,"Confused by Base Expense Ratio vs Total Expense Ratio update in mutual fund details. My returns look slightly lower than expected—please explain TER in plain English.",89,App Store
+EXP-104,2026-10-23,3,"SIP setup via UPI autopay took two retries to confirm my bank mandate, though once active the monthly debit works fine.",29,Google Play Store
+EXP-105,2026-10-27,2,"I switched to Direct mutual funds to avoid fees, yet my scheme statement mentions annual expense ratio. How and when is expense ratio deducted?",63,Google Play Store
+EXP-106,2026-11-02,2,"Support bot sends generic links when I ask whether expense ratio is billed separately from my bank or adjusted inside the mutual fund NAV.",47,Google Play Store
+EXP-107,2026-11-06,4,"Clean UI for comparing Direct Mutual Funds and checking 5-year rolling returns. Just make the expense ratio impact easier to understand for beginners.",38,App Store
+EXP-108,2026-11-11,2,"Why did the AMC raise the expense ratio on my small-cap mutual fund without an in-app alert? Need better transparency on TER changes.",82,Google Play Store
+EXP-109,2026-11-15,3,"Mutual fund order NAV allotment stayed in processing for 36 hours after a 2:30 PM UPI payment.",24,Google Play Store
+EXP-110,2026-11-20,2,"Total Expense Ratio (TER) vs Direct plan fees is confusing on the compare screen—please clarify whether Groww earns anything from expense ratio.",58,App Store
+EXP-111,2026-11-25,5,"Love the mutual fund portfolio tracker and XIRR chart. Direct plans have saved me thousands compared to my bank's regular plans.",19,Google Play Store
+EXP-112,2026-11-30,2,"Need a clearer breakdown showing how AMC expense ratio affects daily NAV in mutual funds so users don't think there's a hidden platform deduction.",66,Google Play Store
