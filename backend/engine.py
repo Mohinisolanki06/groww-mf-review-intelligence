@@ -110,29 +110,50 @@ def load_official_docs() -> list[dict[str, Any]]:
 def parse_reviews_csv(csv_text: str, mf_only: bool = True) -> dict[str, Any]:
     reader = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
     all_rows: list[dict[str, Any]] = []
+    text_keys = ("review_text", "review", "content", "text", "comment", "feedback", "body", "message")
+    date_keys = ("review_date", "date", "at", "created_at", "timestamp")
+    rating_keys = ("star_rating", "rating", "score", "stars")
+    id_keys = ("review_id", "id", "rev_id")
+    thumbs_keys = ("thumbs_up", "helpful", "likes", "votes")
+
+    def _pick(d: dict[str, Any], keys: tuple[str, ...], default: Any = "") -> Any:
+        for k in keys:
+            if d.get(k) not in (None, ""):
+                return d[k]
+        return default
+
     for idx, row in enumerate(reader, start=1):
-        clean = {k.lstrip("\ufeff").strip(): (v.strip() if isinstance(v, str) else v) for k, v in row.items() if k}
-        text = str(clean.get("review_text") or clean.get("content") or clean.get("text") or "").strip()
+        clean = {
+            k.lstrip("\ufeff").strip().lower().replace(" ", "_"): (v.strip() if isinstance(v, str) else v)
+            for k, v in row.items()
+            if k
+        }
+        text = str(_pick(clean, text_keys, "")).strip()
         if not text:
             continue
         try:
-            rating = int(float(clean.get("star_rating") or clean.get("rating") or clean.get("score") or 3))
+            rating = int(float(_pick(clean, rating_keys, 3)))
         except ValueError:
             rating = 3
         try:
-            thumbs = int(float(clean.get("thumbs_up") or 0))
+            thumbs = int(float(_pick(clean, thumbs_keys, 0)))
         except ValueError:
             thumbs = 0
         all_rows.append(
             {
-                "review_id": clean.get("review_id") or f"REV-{idx:04d}",
-                "review_date": clean.get("review_date") or clean.get("at") or "",
+                "review_id": str(_pick(clean, id_keys, f"REV-{idx:04d}")),
+                "review_date": str(_pick(clean, date_keys, "")),
                 "rating": rating,
                 "review_text": text,
                 "thumbs_up": thumbs,
-                "app_version": clean.get("app_version") or "N/A",
-                "source": clean.get("source") or "App Store / Play Store",
+                "app_version": str(clean.get("app_version") or "N/A"),
+                "source": str(clean.get("source") or "Customer CSV"),
             }
+        )
+
+    if not all_rows:
+        raise ValueError(
+            "No valid review rows found in the uploaded CSV. Make sure it has a 'review_text' (or 'review'/'comment'/'feedback') column."
         )
 
     if mf_only:
