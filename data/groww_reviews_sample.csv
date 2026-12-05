@@ -1,0 +1,29 @@
+review_id,review_date,star_rating,review_text,thumbs_up,app_version,source
+GRW-2026-0901,2026-09-18,2,"Groww claims zero commission on mutual funds, yet when I redeemed my equity SIP after 8 months a 1% exit load was cut from my payout. Why wasn't this highlighted clearly before confirming redemption?",42,18.4.2,Google Play Store
+GRW-2026-0902,2026-09-21,1,"Hidden charges during mutual fund withdrawal! I invested Rs 50,000 in a midcap fund and when I withdrew after 6 months, I received less than expected due to exit load. App says 0% commission so I assumed zero withdrawal fee.",67,18.4.2,Google Play Store
+GRW-2026-0903,2026-09-24,4,"Great UI for tracking SIPs and direct mutual funds, very clean dashboard. Only wish the SIP mandate approval via UPI autopay didn't fail twice during peak market hours.",19,18.5.0,Google Play Store
+GRW-2026-0904,2026-09-27,2,"Confused about exit load on my SIP installments. I started my SIP 14 months ago so I thought exit load period is over, but partial redemption still charged exit load on recent monthly installments!",88,18.5.0,Google Play Store
+GRW-2026-0905,2026-09-30,3,"Mutual fund NAV update takes too long after 3 PM cut-off and order status stays in processing for 2 days without clear timeline.",24,18.5.1,App Store
+GRW-2026-0906,2026-10-03,2,"Why was stamp duty and exit load deducted on my mutual fund? Support bot gives generic replies instead of breaking down AMC exit load vs Groww platform fee.",53,18.5.1,Google Play Store
+GRW-2026-0907,2026-10-06,5,"Love the direct mutual fund comparison charts and XIRR breakdown. Portfolio import from external CAS worked smoothly for me.",15,18.5.1,App Store
+GRW-2026-1008,2026-10-09,1,"UPI autopay failed for my monthly SIP and now I have to re-register the bank mandate. Happens right around salary week every month.",74,18.6.0,Google Play Store
+GRW-2026-1009,2026-10-12,2,"Exit load warning is way too small on the redeem screen. Only saw the deduction after units were redeemed and money hit my bank.",61,18.6.0,Google Play Store
+GRW-2026-1010,2026-10-15,3,"Tax harvesting and capital gains report for mutual funds takes forever to load when downloading ELSS statements.",18,18.6.0,Google Play Store
+GRW-2026-1011,2026-10-18,2,"Why is my mutual fund return lower than the fund fact sheet? Nobody clearly explained that expense ratio is adjusted daily in NAV and exit load applies per SIP installment.",49,18.6.2,App Store
+GRW-2026-1012,2026-10-21,1,"Customer support chat keeps looping automated FAQs when I ask why exit load was deducted on my liquid/debt fund switch.",38,18.6.2,Google Play Store
+GRW-2026-1013,2026-10-24,4,"Switched from regular to direct mutual funds on Groww. Interface is super intuitive, though order allotment notifications could be faster.",11,18.6.2,Google Play Store
+GRW-2026-1014,2026-10-28,2,"SIP step-up edit didn't trigger my mandate update properly and missed November installment. Need clearer mandate status alerts.",45,18.7.0,Google Play Store
+GRW-2026-1115,2026-11-01,1,"Charged 1% exit load even though Groww advertises zero fees on mutual funds! This feels misleading when redeeming emergency funds.",94,18.7.0,Google Play Store
+GRW-2026-1116,2026-11-04,3,"NAV allotment for same-day UPI payment before 2 PM still showed T+1 NAV instead of same-day NAV. Order timeline screen needs better clarity.",31,18.7.0,App Store
+GRW-2026-1117,2026-11-07,2,"Redeeming mutual funds shows estimated amount, then final payout is lower because of exit load and STCG confusion. Show exact deduction breakdown before confirm!",79,18.7.1,Google Play Store
+GRW-2026-1118,2026-11-10,5,"Best beginner app for mutual fund SIPs. Goal calculator and watchlist alerts are genuinely helpful.",22,18.7.1,Google Play Store
+GRW-2026-1119,2026-11-13,2,"Support ticket for missing SIP debit took 4 days for a human reply. Automated bot cannot handle payment reconciliation issues.",56,18.7.1,Google Play Store
+GRW-2026-1120,2026-11-16,1,"Why did exit load get deducted when I switched from one scheme to another within the same AMC? I thought switches were free on Groww.",64,18.8.0,Google Play Store
+GRW-2026-1121,2026-11-19,3,"App freezes momentarily on Android when scrolling through 20+ mutual fund holdings and downloading capital gains PDF.",27,18.8.0,Google Play Store
+GRW-2026-1122,2026-11-22,2,"I started an ELSS and a flexi-cap SIP. Wanted to withdraw flexi-cap after 10 months and got hit with exit load—FIFO rule per SIP installment wasn't explained anywhere on the redeem button.",83,18.8.0,App Store
+GRW-2026-1123,2026-11-25,4,"Mutual fund screener filters and rolling returns chart are awesome. Just fix the slow PDF export for tax statements.",16,18.8.1,Google Play Store
+GRW-2026-1124,2026-11-28,2,"UPI mandate pending for 48 hours with no error code. Had to cancel and create a fresh SIP mandate.",41,18.8.1,Google Play Store
+GRW-2026-1125,2026-12-01,1,"Groww says zero charges for mutual funds, so why did 1% exit load get deducted on my redemption? Very frustrating surprise at payout.",105,18.9.0,Google Play Store
+GRW-2026-1226,2026-12-02,3,"Order tracking says 'In Progress with AMC' for 36 hours without an ETA. Better status milestones would reduce anxiety.",29,18.9.0,App Store
+GRW-2026-1227,2026-12-03,2,"Support keeps sending generic articles instead of answering whether exit load applies to my 11-month-old SIP units vs 15-month-old units.",58,18.9.0,Google Play Store
+GRW-2026-1228,2026-12-04,5,"Cleanest mutual fund app in India. Direct plans save a lot compared to bank apps, just wish exit load calculator was built right into the redeem slider.",34,18.9.0,Google Play Store

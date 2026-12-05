@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groww MF Review Intelligence — RAG &amp; Approval-Gated MCP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            groww: {
+              50: '#E6FBF5',
+              100: '#C2F5E7',
+              500: '#00D09C',
+              600: '#00B386',
+              700: '#008F6B',
+            },
+            indigoBrand: {
+              500: '#5367FF',
+              600: '#4153E0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0B101B; color: #E6EDF7; }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(20, 28, 46, 0.92) 0%, rgba(15, 22, 37, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    }
+    .pulse-ring {
+      box-shadow: 0 0 0 0 rgba(0, 208, 156, 0.45);
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      70% { box-shadow: 0 0 0 8px rgba(0, 208, 156, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 208, 156, 0); }
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0B101B; }
+    ::-webkit-scrollbar-thumb { background: #29354D; border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-groww-500/30">
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0B101B]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3.5">
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-groww-500 to-indigoBrand-500 font-extrabold text-slate-950 shadow-lg shadow-groww-500/20">
+          G
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">
+              Groww MF Review Intelligence
+            </h1>
+            <span class="rounded-full border border-groww-500/30 bg-groww-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-groww-500">
+              RAG + Approval-Gated MCP
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">
+            Milestone Workflow: Public Reviews &rarr; Theme &amp; Fee Signal &rarr; Weekly Pulse &rarr; RAG Explainer &rarr; Approved Docs &amp; Draft
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="/api/sample-csv" class="rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">
+          Download Sample CSV
+        </a>
+        <span id="globalStatusBadge" class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-300">
+          <span class="h-2 w-2 rounded-full bg-slate-400"></span>
+          Ready to Analyze
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-6 px-5 py-6">
+    <!-- Control & Input Bar -->
+    <section class="glass-card rounded-2xl p-5">
+      <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-4">
+          <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            1. Reviews CSV Input (8–12 Weeks)
+          </label>
+          <div class="flex items-center gap-2">
+            <label class="flex flex-1 cursor-pointer items-center justify-between rounded-xl border border-dashed border-slate-600 bg-slate-900/70 px-3.5 py-2.5 text-xs text-slate-300 transition hover:border-groww-500/60">
+              <span id="fileNameLabel" class="truncate">Using built-in: groww_reviews_sample.csv (28 MF reviews)</span>
+              <span class="ml-2 shrink-0 rounded-md bg-slate-800 px-2 py-0.5 font-medium text-groww-500">Upload CSV</span>
+              <input id="csvFileInput" type="file" accept=".csv" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Optional Groq API Key (LLM Synthesis)
+          </label>
+          <input id="groqKeyInput" type="password" placeholder="gsk_... (optional; offline RAG works too)"
+            class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-xs text-slate-200 placeholder-slate-500 focus:border-groww-500 focus:outline-none" />
+        </div>
+
+        <div class="lg:col-span-2 flex items-center gap-2 pb-2">
+          <input id="mfOnlyToggle" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 bg-slate-900 text-groww-500 focus:ring-groww-500" />
+          <label for="mfOnlyToggle" class="text-xs font-medium text-slate-300">
+            Filter MF Reviews Only
+          </label>
+        </div>
+
+        <div class="lg:col-span-3 flex gap-2">
+          <button id="runBtn" onclick="runWorkflow()"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-groww-500 to-groww-600 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-groww-500/20 transition hover:brightness-110 active:scale-[0.99]">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+            Run RAG &amp; Review Workflow
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Step Pipeline Stepper -->
+      <div class="mt-5 grid grid-cols-2 gap-2.5 border-t border-slate-800/80 pt-4 sm:grid-cols-4">
+        <div id="stepPill1" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/50 px-3 py-2 text-xs">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800 font-bold text-slate-300">1</span>
+          <div>
+            <div class="font-semibold text-slate-200">Review Intelligence</div>
+            <div class="text-[11px] text-slate-400">Themes, Quotes &amp; Fee Signal</div>
+          </div>
+        </div>
+        <div id="stepPill2" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/50 px-3 py-2 text-xs">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800 font-bold text-slate-300">2</span>
+          <div>
+            <div class="font-semibold text-slate-200">Weekly Product Pulse</div>
+            <div class="text-[11px] text-slate-400">&le;250-Word Internal Update</div>
+          </div>
+        </div>
+        <div id="stepPill3" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/50 px-3 py-2 text-xs">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800 font-bold text-slate-300">3</span>
+          <div>
+            <div class="font-semibold text-slate-200">RAG Fee Explainer</div>
+            <div class="text-[11px] text-slate-400">&le;6 Neutral Bullets + 2 Links</div>
+          </div>
+        </div>
+        <div id="stepPill4" class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/50 px-3 py-2 text-xs">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800 font-bold text-slate-300">4</span>
+          <div>
+            <div class="font-semibold text-slate-200">MCP Approval Gate</div>
+            <div class="text-[11px] text-slate-400">Append Doc + Email Draft</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="glass-card rounded-2xl p-10 text-center">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-groww-500/15 text-groww-500">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </div>
+      <h2 class="text-lg font-bold text-white">Ready to Run Groww Mutual Fund Intelligence</h2>
+      <p class="mx-auto mt-1.5 max-w-xl text-sm text-slate-400">
+        Click <strong class="text-groww-500">Run RAG &amp; Review Workflow</strong> above to cluster the 8–12 week reviews CSV, detect the recurring fee misunderstanding, synthesize the &le;250-word Weekly Pulse, retrieve official Groww docs via RAG, and stage approval-gated MCP actions.
+      </p>
+    </section>
+
+    <!-- Results Container -->
+    <div id="resultsContainer" class="hidden space-y-6">
+      <!-- KPI Strip -->
+      <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-400">Reviews Analyzed</div>
+          <div id="kpiCount" class="mt-1 text-2xl font-extrabold text-white">—</div>
+          <div id="kpiRange" class="mt-1 text-xs text-slate-400">—</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-400">Themes Clustered</div>
+          <div id="kpiThemes" class="mt-1 text-2xl font-extrabold text-groww-500">—</div>
+          <div class="mt-1 text-xs text-slate-400">Top 3 prioritized by impact</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-amber-500/30">
+          <div class="text-xs font-medium text-amber-300">Recurring Fee Pain Point</div>
+          <div id="kpiFeeTitle" class="mt-1 text-sm font-bold text-white leading-snug">—</div>
+          <div id="kpiFeeMeta" class="mt-1 text-xs text-amber-300/80">—</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-400">MCP Approval Gate</div>
+          <div id="kpiMcpStatus" class="mt-1 text-lg font-extrabold text-amber-400">PENDING APPROVAL</div>
+          <div class="mt-1 text-xs text-slate-400">Zero actions run until approved</div>
+        </div>
+      </section>
+
+      <!-- Step 1: Themes + Quotes + Fee Signal -->
+      <section class="grid gap-6 lg:grid-cols-12">
+        <div class="glass-card rounded-2xl p-5 lg:col-span-7">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-groww-500">Step 1 • Review Intelligence</span>
+              <h2 class="text-base font-bold text-white">Clustered Customer Themes (Max 5) &amp; Top 3</h2>
+            </div>
+            <span class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-slate-300">TF-IDF + K-Means</span>
+          </div>
+          <div id="themesList" class="space-y-3"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-groww-500">Step 1 • Real Evidence</span>
+            <h2 class="text-base font-bold text-white mb-3">3 Verbatim User Quotes &amp; Fee Signal</h2>
+            <div id="quotesList" class="space-y-3"></div>
+          </div>
+
+          <div class="mt-4 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Detected Fee Confusion Signal</span>
+              <span id="feeMentionsPill" class="rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-semibold text-amber-200">—</span>
+            </div>
+            <p id="feeSignalSummary" class="mt-1.5 text-xs text-slate-200"></p>
+            <div id="feeEvidenceIds" class="mt-2 flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2 & Step 3: Weekly Pulse + RAG Fee Explainer -->
+      <section class="grid gap-6 lg:grid-cols-12">
+        <!-- Step 2: Weekly Pulse -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigoBrand-500">Step 2 • Internal Output</span>
+              <h2 class="text-base font-bold text-white">Weekly Product Pulse (&le;250 Words)</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pulseWordBadge" class="rounded-full border border-groww-500/40 bg-groww-500/10 px-2.5 py-0.5 text-xs font-semibold text-groww-500">0 / 250 words</span>
+              <button onclick="copyText('pulseRaw')" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-300 hover:bg-slate-700">Copy</button>
+            </div>
+          </div>
+          <pre id="pulseRaw" class="whitespace-pre-wrap rounded-xl border border-slate-800 bg-slate-950/70 p-4 font-sans text-xs leading-relaxed text-slate-200"></pre>
+          <div id="pulseGenerator" class="mt-2 text-[11px] text-slate-400"></div>
+        </div>
+
+        <!-- Step 3: RAG Fee Explainer -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-groww-500">Step 3 • RAG-Grounded Support Output</span>
+              <h2 id="explainerTitle" class="text-base font-bold text-white">Fee Explainer (&le;6 Bullets)</h2>
+            </div>
+            <span id="explainerCheckedBadge" class="rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300">Last checked: —</span>
+          </div>
+
+          <ul id="explainerBullets" class="space-y-2 rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs leading-relaxed text-slate-200"></ul>
+
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-400">Official Sources (2):</span>
+            <div id="explainerLinks" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Retrieved RAG Chunks Accordion -->
+          <details class="mt-4 rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+            <summary class="cursor-pointer text-xs font-semibold text-indigoBrand-500">
+              Inspect Retrieved RAG Context Chunks &amp; Cosine Similarity Scores
+            </summary>
+            <div id="ragChunksList" class="mt-3 space-y-2"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Step 4: Approval-Gated MCP Console -->
+      <section id="mcpGateSection" class="glass-card rounded-2xl border-amber-500/35 p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                Human-in-the-Loop MCP Gate
+              </span>
+              <span id="proposalIdBadge" class="font-mono text-xs text-slate-400"></span>
+            </div>
+            <h2 class="mt-1 text-lg font-bold text-white">Approve MCP Tool Calls Before Execution</h2>
+            <p class="text-xs text-slate-400">
+              Review the exact tool payloads below. Nothing is appended to Notes/Doc or saved to Email Draft until you explicitly approve.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="reviewerNameInput" type="text" value="Product &amp; Support Lead" placeholder="Approver name"
+              class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 focus:border-groww-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+          <!-- MCP Tool 1 Card -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="approveNotesCheck" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 text-groww-500" />
+                <span class="font-mono text-xs font-bold text-groww-500">MCP Tool 1: append_to_notes_doc</span>
+              </label>
+              <span id="tool1Status" class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">PENDING</span>
+            </div>
+            <p class="mt-1.5 text-xs text-slate-400">Appends structured JSON &amp; Markdown entry to <code class="text-slate-300">outputs/notes_doc.md</code>.</p>
+            <pre id="notesPayloadPreview" class="mt-3 max-h-60 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-[11px] text-slate-300"></pre>
+          </div>
+
+          <!-- MCP Tool 2 Card -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="approveEmailCheck" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 text-groww-500" />
+                <span class="font-mono text-xs font-bold text-indigoBrand-500">MCP Tool 2: create_email_draft</span>
+              </label>
+              <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">NO AUTO-SEND</span>
+            </div>
+            <div class="mt-2.5 space-y-2">
+              <input id="emailSubjectInput" type="text" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-white focus:border-indigoBrand-500 focus:outline-none" />
+              <textarea id="emailBodyInput" rows="8" class="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-sans text-xs text-slate-200 focus:border-indigoBrand-500 focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+          <div class="flex flex-1 items-center gap-2 min-w-[260px]">
+            <span class="text-xs text-slate-400 shrink-0">Optional n8n / Zapier Webhook:</span>
+            <input id="webhookInput" type="url" placeholder="https://your-n8n-instance/webhook/... (optional)"
+              class="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-groww-500 focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button onclick="executeApproval(false)"
+              class="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20">
+              Reject All
+            </button>
+            <button id="approveExecuteBtn" onclick="executeApproval(true)"
+              class="pulse-ring rounded-xl bg-gradient-to-r from-groww-500 to-indigoBrand-500 px-5 py-2 text-xs font-bold text-slate-950 shadow-lg transition hover:brightness-110">
+              Approve &amp; Execute Selected MCP Actions
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Persisted Outputs & Deliverable Previews -->
+      <section id="outputsPreviewSection" class="hidden grid gap-6 lg:grid-cols-12">
+        <!-- Appended Notes/Doc Preview -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-6">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-groww-500">MCP Output 1 • Notes / Doc</span>
+              <h3 class="text-base font-bold text-white">Appended Notes Document</h3>
+            </div>
+            <div class="flex gap-2">
+              <a href="/api/outputs/notes_doc.md" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700">Download .md</a>
+              <a href="/api/outputs/notes_doc_log.json" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700">JSON</a>
+            </div>
+          </div>
+          <pre id="notesDocViewer" class="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-slate-950 p-4 font-sans text-xs leading-relaxed text-slate-200"></pre>
+        </div>
+
+        <!-- Gmail Draft Preview -->
+        <div class="glass-card rounded-2xl p-5 lg:col-span-6">
+          <div class="mb-3 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigoBrand-500">MCP Output 2 • Email Draft</span>
+              <h3 class="text-base font-bold text-white">Saved Email Draft (Not Sent)</h3>
+            </div>
+            <div class="flex gap-2">
+              <a href="/api/outputs/email_draft.md" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700">Download .md</a>
+              <a href="/api/outputs/weekly_product_pulse.md" class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs text-slate-200 hover:bg-slate-700">Pulse .md</a>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs">
+            <div class="border-b border-slate-800 pb-2.5 space-y-1">
+              <div><span class="text-slate-400">Status:</span> <span class="rounded bg-indigoBrand-500/20 px-1.5 py-0.5 font-semibold text-indigoBrand-500">DRAFT SAVED • NO AUTO-SEND</span></div>
+              <div><span class="text-slate-400">To:</span> <span id="draftToView" class="text-slate-200"></span></div>
+              <div><span class="text-slate-400">Subject:</span> <span id="draftSubjectView" class="font-semibold text-white"></span></div>
+            </div>
+            <pre id="draftBodyView" class="mt-3 max-h-60 overflow-auto whitespace-pre-wrap font-sans leading-relaxed text-slate-200"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit Log -->
+      <section class="glass-card rounded-2xl p-5">
+        <div class="mb-2 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">MCP Audit Log</h3>
+          <a href="/api/outputs/mcp_audit_log.json" class="text-xs text-groww-500 hover:underline">Export Audit JSON</a>
+        </div>
+        <div id="auditLogList" class="space-y-1.5 font-mono text-xs text-slate-400"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let currentProposalId = null;
+
+    document.getElementById('csvFileInput').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      document.getElementById('fileNameLabel').textContent = f ? f.name : 'Using built-in: groww_reviews_sample.csv';
+    });
+
+    function setStepState(step, state) {
+      const el = document.getElementById('stepPill' + step);
+      const badge = el.querySelector('span');
+      el.className = 'flex items-center gap-2.5 rounded-xl border px-3 py-2 text-xs transition ';
+      if (state === 'done') {
+        el.className += 'border-groww-500/40 bg-groww-500/10';
+        badge.className = 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-groww-500 font-bold text-slate-950';
+      } else if (state === 'active') {
+        el.className += 'border-amber-400/50 bg-amber-500/10';
+        badge.className = 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400 font-bold text-slate-950';
+      } else {
+        el.className += 'border-slate-800 bg-slate-900/50';
+        badge.className = 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-800 font-bold text-slate-300';
+      }
+    }
+
+    function setGlobalStatus(text, colorClass) {
+      const badge = document.getElementById('globalStatusBadge');
+      badge.innerHTML = `<span class="h-2 w-2 rounded-full ${colorClass}"></span>${text}`;
+    }
+
+    async function runWorkflow() {
+      const btn = document.getElementById('runBtn');
+      btn.disabled = true;
+      btn.textContent = 'Running RAG & Clustering...';
+      setGlobalStatus('Analyzing Reviews & Retrieving Docs...', 'bg-amber-400');
+
+      const formData = new FormData();
+      const fileInput = document.getElementById('csvFileInput');
+      if (fileInput.files[0]) {
+        formData.append('file', fileInput.files[0]);
+      }
+      formData.append('mf_only', document.getElementById('mfOnlyToggle').checked ? 'true' : 'false');
+      formData.append('groq_api_key', document.getElementById('groqKeyInput').value.trim());
+
+      try {
+        const res = await fetch('/api/run', { method: 'POST', body: formData });
+        const data = await res.json();
+        renderWorkflowResult(data);
+      } catch (err) {
+        alert('Error running workflow: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>Run RAG & Review Workflow';
+      }
+    }
+
+    function renderWorkflowResult(data) {
+      const p = data.pipeline;
+      const mcp = data.mcp_proposal;
+      currentProposalId = mcp.proposal_id;
+
+      document.getElementById('emptyState').classList.add('hidden');
+      document.getElementById('resultsContainer').classList.remove('hidden');
+
+      setStepState(1, 'done');
+      setStepState(2, 'done');
+      setStepState(3, 'done');
+      setStepState(4, 'active');
+      setGlobalStatus('Awaiting Human MCP Approval', 'bg-amber-400');
+
+      // KPIs
+      document.getElementById('kpiCount').textContent = `${p.meta.analyzed_reviews_count} / ${p.meta.total_input_reviews}`;
+      document.getElementById('kpiRange').textContent = `${p.meta.date_range.start} → ${p.meta.date_range.end}`;
+      document.getElementById('kpiThemes').textContent = `${p.step1_intelligence.themes.length} Themes`;
+      const fee = p.step1_intelligence.fee_detection;
+      document.getElementById('kpiFeeTitle').textContent = fee.identified_fee_issue;
+      document.getElementById('kpiFeeMeta').textContent = `${fee.mention_count} reviews • ${fee.thumbs_up_impact} helpful votes`;
+      document.getElementById('kpiMcpStatus').textContent = 'PENDING APPROVAL';
+      document.getElementById('kpiMcpStatus').className = 'mt-1 text-lg font-extrabold text-amber-400';
+
+      // Themes
+      const themesEl = document.getElementById('themesList');
+      themesEl.innerHTML = p.step1_intelligence.themes.map((t, idx) => {
+        const isTop3 = idx < 3;
+        return `
+          <div class="rounded-xl border ${isTop3 ? 'border-groww-500/35 bg-groww-500/5' : 'border-slate-800 bg-slate-900/50'} p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-md ${isTop3 ? 'bg-groww-500 text-slate-950' : 'bg-slate-800 text-slate-300'} px-2 py-0.5 text-[11px] font-bold">
+                  ${isTop3 ? 'TOP ' + (idx + 1) : 'THEME ' + (idx + 1)}
+                </span>
+                <span class="text-sm font-bold text-white">${t.theme_name}</span>
+              </div>
+              <span class="text-xs font-semibold text-slate-300">${t.review_count} reviews (${t.share_pct}%) • ★ ${t.avg_rating}</span>
+            </div>
+            <p class="mt-1.5 text-xs text-slate-400">${t.summary}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Quotes
+      document.getElementById('quotesList').innerHTML = p.step1_intelligence.quotes.map(q => `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+            <span class="font-semibold text-groww-500">${q.review_id} • ${q.theme_name}</span>
+            <span>★ ${q.rating} • 👍 ${q.thumbs_up}</span>
+          </div>
+          <p class="text-xs italic text-slate-200">"${q.quote}"</p>
+        </div>
+      `).join('');
+
+      // Fee Signal
+      document.getElementById('feeMentionsPill').textContent = `${fee.mention_count} matches`;
+      document.getElementById('feeSignalSummary').textContent = fee.identified_fee_issue;
+      document.getElementById('feeEvidenceIds').innerHTML = fee.evidence_review_ids.slice(0, 8).map(id =>
+        `<span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-amber-200">${id}</span>`
+      ).join('');
+
+      // Step 2: Weekly Pulse
+      const pulse = p.step2_weekly_pulse;
+      document.getElementById('pulseRaw').textContent = pulse.markdown;
+      const wcBadge = document.getElementById('pulseWordBadge');
+      wcBadge.textContent = `${pulse.word_count} / 250 words`;
+      wcBadge.className = pulse.word_count <= 250
+        ? 'rounded-full border border-groww-500/40 bg-groww-500/10 px-2.5 py-0.5 text-xs font-semibold text-groww-500'
+        : 'rounded-full border border-rose-500/40 bg-rose-500/10 px-2.5 py-0.5 text-xs font-semibold text-rose-400';
+      document.getElementById('pulseGenerator').textContent = `Generated by: ${pulse.generator}`;
+
+      // Step 3: Fee Explainer + RAG
+      const exp = p.step3_fee_explainer;
+      document.getElementById('explainerTitle').textContent = exp.title;
+      document.getElementById('explainerCheckedBadge').textContent = `Last checked: ${exp.last_checked}`;
+      document.getElementById('explainerBullets').innerHTML = exp.bullets.map(b => `
+        <li class="flex gap-2"><span class="text-groww-500 font-bold">&bull;</span><span>${b}</span></li>
+      `).join('');
+      document.getElementById('explainerLinks').innerHTML = exp.source_links.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-groww-500/30 bg-groww-500/10 px-2.5 py-1 text-xs font-medium text-groww-500 hover:bg-groww-500/20">
+          ${l.title} &nearr;
+        </a>
+      `).join('');
+      document.getElementById('ragChunksList').innerHTML = p.rag_context.retrieved_chunks.map(c => `
+        <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-xs">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+            <span class="font-mono text-indigoBrand-500">${c.chunk_id}</span>
+            <span>Similarity: ${c.score}</span>
+          </div>
+          <p class="text-slate-300">${c.text}</p>
+        </div>
+      `).join('');
+
+      // Step 4: MCP Approval Gate payloads
+      document.getElementById('proposalIdBadge').textContent = `Proposal: ${mcp.proposal_id}`;
+      document.getElementById('tool1Status').textContent = 'PENDING';
+      document.getElementById('notesPayloadPreview').textContent = JSON.stringify(mcp.actions.append_to_notes_doc.arguments, null, 2);
+      document.getElementById('emailSubjectInput').value = mcp.actions.create_email_draft.arguments.subject;
+      document.getElementById('emailBodyInput').value = mcp.actions.create_email_draft.arguments.body;
+
+      renderPersisted(data.persisted);
+    }
+
+    async function executeApproval(approve) {
+      if (!currentProposalId) return;
+      const btn = document.getElementById('approveExecuteBtn');
+      btn.disabled = true;
+      btn.textContent = approve ? 'Executing Approved MCP Tools...' : 'Recording Rejection...';
+
+      const payload = {
+        proposal_id: currentProposalId,
+        approve_notes: approve && document.getElementById('approveNotesCheck').checked,
+        approve_email: approve && document.getElementById('approveEmailCheck').checked,
+        edited_subject: document.getElementById('emailSubjectInput').value,
+        edited_body: document.getElementById('emailBodyInput').value,
+        reviewer_name: document.getElementById('reviewerNameInput').value || 'Product & Support Lead',
+        webhook_url: document.getElementById('webhookInput').value.trim() || null,
+      };
+
+      try {
+        const res = await fetch('/api/mcp/approve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (data.error) {
+          alert(data.error);
+          return;
+        }
+        setStepState(4, 'done');
+        document.getElementById('kpiMcpStatus').textContent = approve ? 'APPROVED & EXECUTED' : 'REJECTED';
+        document.getElementById('kpiMcpStatus').className = approve ? 'mt-1 text-lg font-extrabold text-groww-500' : 'mt-1 text-lg font-extrabold text-rose-400';
+        document.getElementById('tool1Status').textContent = payload.approve_notes ? 'EXECUTED' : 'SKIPPED';
+        setGlobalStatus(approve ? 'MCP Actions Executed (Draft Saved)' : 'MCP Actions Rejected', approve ? 'bg-groww-500' : 'bg-rose-400');
+
+        renderPersisted(data.persisted);
+        document.getElementById('outputsPreviewSection').classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Approve & Execute Selected MCP Actions';
+      }
+    }
+
+    function renderPersisted(persisted) {
+      if (!persisted) return;
+      if (persisted.notes_md || persisted.email_draft) {
+        document.getElementById('outputsPreviewSection').classList.remove('hidden');
+      }
+      if (persisted.notes_md) {
+        document.getElementById('notesDocViewer').textContent = persisted.notes_md;
+      }
+      if (persisted.email_draft) {
+        document.getElementById('draftToView').textContent = persisted.email_draft.to;
+        document.getElementById('draftSubjectView').textContent = persisted.email_draft.subject;
+        document.getElementById('draftBodyView').textContent = persisted.email_draft.body;
+      }
+      if (persisted.audit_log) {
+        document.getElementById('auditLogList').innerHTML = persisted.audit_log.slice().reverse().map(item =>
+          `<div class="rounded-lg border border-slate-800/80 bg-slate-950/60 px-3 py-1.5">${item.timestamp} &mdash; <span class="text-groww-500">${item.event || item.tool}</span> [${item.status}]</div>`
+        ).join('');
+      }
+    }
+
+    function copyText(elId) {
+      const txt = document.getElementById(elId).textContent;
+      navigator.clipboard.writeText(txt);
+    }
+  </script>
+</body>
+</html>
