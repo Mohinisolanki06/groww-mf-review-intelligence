@@ -47,7 +47,7 @@ st.markdown(
                     #F4F7FA;
       }
       .block-container {
-        padding-top: 1.25rem;
+        padding-top: 3.5rem;
         padding-bottom: 3rem;
         max-width: 1280px;
       }
@@ -97,6 +97,7 @@ st.markdown(
       .groww-logo-box {
         width: 44px;
         height: 44px;
+        flex-shrink: 0;
         border-radius: 13px;
         background: linear-gradient(135deg, #00D09C 0%, #5367FF 100%);
         color: #FFFFFF;
@@ -331,7 +332,7 @@ if st.session_state.pipeline_data is None:
 # ---------------------------------------------------------------------------
 # Top Executive Header + Role Toggle (Business Workspace vs Developer & RAG Lab)
 # ---------------------------------------------------------------------------
-h_left, h_mid, h_right = st.columns([2.2, 1.35, 0.85], vertical_alignment="center")
+h_left, h_mid, h_right = st.columns([2.05, 1.35, 0.9], vertical_alignment="center")
 with h_left:
     st.markdown(
         """
@@ -362,7 +363,7 @@ with h_mid:
     )
 
 with h_right:
-    with st.popover("📂 Reviews CSV", use_container_width=True):
+    with st.popover("📂 Data CSV", use_container_width=True):
         st.markdown("**Analyze Custom Reviews CSV**")
         pop_file = st.file_uploader("Upload CSV", type=["csv"], key="top_csv_upload")
         pop_mf_only = st.toggle("Mutual Fund reviews only", value=True, key="top_mf_toggle")
