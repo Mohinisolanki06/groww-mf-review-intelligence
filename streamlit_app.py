@@ -991,14 +991,29 @@ else:
                 )
                 st.markdown(
                     f"""
-                    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F3F4F6;">
+                    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F3F4F6;margin-bottom:10px;">
                       <div style="font-size:11px;font-weight:600;color:#6B7280;margin-bottom:4px;">VERIFIED OFFICIAL SOURCES</div>
                       {links_html}
-                    </div>
                     </div>
                     """,
                     unsafe_allow_html=True,
                 )
+                explainer_md = (
+                    f"### {explainer['title']}\n\n"
+                    + "\n".join(f"- {b}" for b in explainer["bullets"][:6])
+                    + "\n\n**Official Sources:**\n"
+                    + "\n".join(f"- {l['title']}: {l['url']}" for l in explainer["source_links"][:2])
+                    + f"\n\nLast checked: {explainer['last_checked']}\n"
+                )
+                st.download_button(
+                    "Download Fee Explainer (.md)",
+                    data=explainer_md.encode("utf-8"),
+                    file_name="fee_explainer.md",
+                    mime="text/markdown",
+                    icon=":material/download:",
+                    use_container_width=True,
+                )
+                st.markdown("</div>", unsafe_allow_html=True)
 
             with col_signoff:
                 notes_args = mcp["actions"]["append_to_notes_doc"]["arguments"]

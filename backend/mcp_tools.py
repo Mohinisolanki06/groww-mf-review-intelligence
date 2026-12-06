@@ -17,6 +17,7 @@ NOTES_JSON_PATH = OUTPUTS_DIR / "notes_doc_log.json"
 EMAIL_DRAFT_MD_PATH = OUTPUTS_DIR / "email_draft.md"
 EMAIL_DRAFT_JSON_PATH = OUTPUTS_DIR / "email_draft.json"
 WEEKLY_PULSE_MD_PATH = OUTPUTS_DIR / "weekly_product_pulse.md"
+FEE_EXPLAINER_MD_PATH = OUTPUTS_DIR / "fee_explainer.md"
 AUDIT_LOG_PATH = OUTPUTS_DIR / "mcp_audit_log.json"
 
 # In-memory store for pending approval requests
@@ -182,8 +183,20 @@ def execute_approved_mcp(
     if approve_notes:
         payload = notes_action["arguments"]
 
-        # Persist Weekly Pulse standalone deliverable
+        # Persist Weekly Pulse & Fee Explainer standalone deliverables
         WEEKLY_PULSE_MD_PATH.write_text(payload["weekly_pulse"] + "\n", encoding="utf-8")
+        bullets_md = "\n".join(f"- {b}" for b in payload["explanation_bullets"][:6])
+        links_md = "\n".join(f"- {u}" for u in payload["source_links"][:2])
+        fee_explainer_md = f"""### Customer Fee Explainer — {payload['identified_fee_issue']}
+
+{bullets_md}
+
+**Official Sources:**
+{links_md}
+
+Last checked: {payload['date']}
+"""
+        FEE_EXPLAINER_MD_PATH.write_text(fee_explainer_md, encoding="utf-8")
 
         # Append to structured JSON log
         logs: list[dict[str, Any]] = []

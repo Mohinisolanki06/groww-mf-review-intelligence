@@ -4,7 +4,7 @@
 - **Subject:** Weekly Product Pulse + Customer Clarification — 2026-12-06 (Exit Load & Redemption Fee Clarification)
 - **Auto-Send:** `false` (Draft Only)
 - **Approved By:** Product & Support Lead
-- **Created At:** 2026-12-06T08:47:33.915349+00:00
+- **Created At:** 2026-12-06T08:54:34.132395+00:00
 
 ---
 

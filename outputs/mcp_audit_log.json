@@ -1,7 +1,7 @@
 [
   {
-    "timestamp": "2026-12-06T08:47:33.913185+00:00",
-    "proposal_id": "mcp-8baa8ecb",
+    "timestamp": "2026-12-06T08:54:34.130465+00:00",
+    "proposal_id": "mcp-31e5289c",
     "event": "MCP_APPROVAL_GATE_CREATED",
     "status": "PENDING_APPROVAL",
     "tools": [
@@ -10,15 +10,15 @@
     ]
   },
   {
-    "timestamp": "2026-12-06T08:47:33.915349+00:00",
-    "proposal_id": "mcp-8baa8ecb",
+    "timestamp": "2026-12-06T08:54:34.132395+00:00",
+    "proposal_id": "mcp-31e5289c",
     "tool": "append_to_notes_doc",
     "status": "APPROVED_AND_EXECUTED",
     "approved_by": "Product & Support Lead"
   },
   {
-    "timestamp": "2026-12-06T08:47:33.915349+00:00",
-    "proposal_id": "mcp-8baa8ecb",
+    "timestamp": "2026-12-06T08:54:34.132395+00:00",
+    "proposal_id": "mcp-31e5289c",
     "tool": "create_email_draft",
     "status": "APPROVED_AND_EXECUTED_DRAFT_ONLY",
     "approved_by": "Product & Support Lead"
