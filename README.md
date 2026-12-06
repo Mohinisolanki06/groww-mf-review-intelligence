@@ -1,75 +1,154 @@
-# Groww Mutual Funds — Review Intelligence, RAG Fee Explainer & Approval-Gated MCP
+Groww Review Intelligence – AI-Powered Customer Feedback & Product Analytics
 
-An end-to-end **RAG & Context Engineering** workflow for **Groww Mutual Funds** that transforms 8–12 weeks of raw customer app reviews into:
-1. **Review Intelligence Layer** (clusters reviews into max 5 themes, ranks top 3 themes, extracts 3 verbatim user quotes, and detects the primary recurring fee confusion).
-2. **Weekly Product Pulse** (`<= 250` words internal PM update with themes, quotes, key observation, and 3 product action ideas).
-3. **RAG-Powered Fee Explainer** (retrieves official Groww pricing/exit-load documentation chunks via TF-IDF cosine similarity and generates `<= 6` neutral, facts-only bullets + 2 official links + `Last checked: <date>`).
-4. **Approval-Gated MCP Actions** (human-in-the-loop approval gate before executing `append_to_notes_doc` and `create_email_draft` with `auto_send: false`).
+An end-to-end Product Management portfolio project that transforms public customer reviews into actionable product insights using Python, AI/LLMs, Streamlit and n8n automation.
 
----
+1. Live Project
 
-## Identified Fee Issue from Reviews
-- **Primary Confusion:** **Exit Load Misunderstanding on Mutual Fund Redemptions & Switches** (`13` review matches in `data/groww_reviews_sample.csv`).
-- **Root Cause:** Users equate Groww's **"0% commission / ₹0 platform fee"** messaging with zero redemption charges and miss:
-  1. Exit load is levied by the **AMC**, not Groww.
-  2. SIP redemptions follow **FIFO per installment**, so recent SIP installments incur exit load even if the SIP started >1 year ago.
-  3. **Mutual fund switches** (even within the same AMC) count as a redemption + purchase and trigger exit load if within the holding window.
+Live Dashboard:
+https://mohinisolanki06-groww-mf-review-intelligen-streamlit-app-tw1qct.streamlit.app/
 
----
+GitHub Repository:
+https://github.com/Mohinisolanki06/groww-review-intelligence
 
-## Where MCP Approval Happens
-1. **Modern Web Dashboard (`app.py` + `templates/index.html`):**
-   - Running `/api/run` executes Steps 1–3 and **halts** at `prepare_mcp_proposals()` (`status: "PENDING_APPROVAL"`).
-   - Nothing is written to `outputs/notes_doc.md` or `outputs/email_draft.md` until the user inspects/edits the payloads in the **Human-in-the-Loop MCP Gate** section and clicks **Approve & Execute Selected MCP Actions** (`/api/mcp/approve`).
-2. **n8n Workflow (`n8n/Groww_Review_Workflow_Complete.json`):**
-   - After `Stage MCP Tool Payloads`, the workflow pauses at **`Approval Gate (Human-in-the-Loop)`** (`n8n-nodes-base.wait` webhook) and routes through **`IF Approved?`** before executing `MCP Action 1: Append to Google Doc` and `MCP Action 2: Create Gmail Draft (No Auto-Send)`.
+n8n Workflow:
+See Groww_Review_Intelligence_Workflow.json in this repository.
 
----
+2. Problem Statement
 
-## How to Run the Modern Web App
+Digital investment platforms receive thousands of customer reviews. Manually analysing this feedback makes it difficult for product teams to identify recurring customer pain points, understand customer sentiment and prioritise product improvements.
 
-### Prerequisites
-- Python 3.10+ (tested on Python 3.15.2)
-- Installed packages: `starlette`, `uvicorn`, `scikit-learn`, `numpy`, `requests`, `python-multipart` (optional: `groq` if using a Groq API key)
+This project demonstrates how AI-powered feedback analysis can help Product Managers convert unstructured customer feedback into structured product intelligence.
 
-### Start the Streamlit App (for Streamlit Community Cloud)
-```powershell
-cd "C:\Users\Dr. Mohini Solanki\.gemini\antigravity\scratch\groww-review-intelligence"
-streamlit run streamlit_app.py
-```
+3. Project Objectives
 
-### Start the Custom FastAPI/Starlette Dashboard
-```powershell
-cd "C:\Users\Dr. Mohini Solanki\.gemini\antigravity\scratch\groww-review-intelligence"
-python app.py
-```
-Then open: **http://127.0.0.1:8765**
+* Analyse 1,000 public Groww app reviews.
+* Identify recurring customer problems and themes.
+* Understand customer sentiment and ratings.
+* Validate selected AI-generated insights against original reviews.
+* Identify product improvement opportunities.
+* Automate review-level analysis using n8n.
+* Generate a Weekly Product Pulse report.
 
-### Using the Dashboard
-1. Use the built-in 8–12 week dataset (`data/groww_reviews_sample.csv`) or upload any public Groww reviews CSV (`review_id, review_date, star_rating, review_text, thumbs_up, app_version, source`).
-2. Optionally paste a `GROQ_API_KEY` (`gsk_...`) to synthesize via Groq `llama-3.3-70b-versatile`, or leave blank to use the deterministic RAG & Context-Engineered synthesizer.
-3. Click **Run RAG & Review Workflow**.
-4. Inspect Step 1 themes/quotes, Step 2 word-count-checked Pulse (`<= 250` words), and Step 3 retrieved RAG chunks + official links.
-5. In **Step 4: MCP Approval Gate**, review/edit the Notes payload and Email Draft, then click **Approve & Execute Selected MCP Actions**.
-6. View and download generated deliverables from the UI or `outputs/`.
+4. Technology Stack
 
----
+Technology	Purpose
+Python	Data processing and analysis
+Pandas	Data cleaning and transformation
+Groq API	LLM-based review analysis
+Streamlit	Interactive dashboard
+n8n	Workflow automation
+Google Drive	Input and output file storage
+GitHub	Version control and documentation
 
-## Fixes Applied to `Groww Review Workflow 2.json` (n8n)
-Your original draft in `Groww Review Workflow 2.json` was upgraded in `n8n/Groww_Review_Workflow_Complete.json`:
-1. **Fixed JSON Parser Mismatch:** Replaced `Code in JavaScript1` (which expected non-existent `result.review_id` / `result.theme`) with `Parse Step 1 JSON` matching the actual LLM output schema.
-2. **Removed Contradictory Pulse Rule:** Removed `"Mention that no genuine fee-related complaint was identified"` from `Basic LLM Chain1` and connected the actual detected `fee_issue`.
-3. **Context Window Protection:** Sorted and capped prioritized MF reviews (`slice(0, 60)`) + aggregated `fee_keyword_counts` so Groq does not exceed token limits.
-4. **Completed RAG Chain:** Connected `RAG Source 1: Groww MF Pricing` + `RAG Source 2: Groww Exit Load Guide` into `Build RAG Context Payload` -> `Step 3: RAG Fee Explainer LLM`.
-5. **Added Approval Gate & Final Actions:** Added `Approval Gate (Human-in-the-Loop)` -> `IF Approved?` -> `Append to Google Doc` + `Create Gmail Draft (No Auto-Send)`.
+5. Project Architecture
 
----
+Phase 1 – Data Collection and Analysis
 
-## Deliverables Directory
-- `data/groww_reviews_sample.csv` — 8–12 weeks Groww MF reviews sample (28 reviews)
-- `sources.md` — Official Groww source URLs (5 verified URLs)
-- `outputs/weekly_product_pulse.md` — Weekly Product Pulse (`<= 250` words)
-- `outputs/notes_doc.md` & `outputs/notes_doc_log.json` — Appended Notes/Doc entry
-- `outputs/email_draft.md` & `outputs/email_draft.json` — Saved Email Draft (no auto-send)
-- `outputs/mcp_audit_log.json` — Approval-gated MCP execution log
-- `n8n/Groww_Review_Workflow_Complete.json` — Complete importable n8n workflow
+1. Collected 1,000 public Google Play Store reviews.
+2. Cleaned and structured review data using Python.
+3. Processed review batches using an LLM.
+4. Consolidated recurring customer themes.
+5. Validated selected review evidence.
+6. Created a customer feedback intelligence dashboard.
+
+Phase 2 – AI Automation using n8n
+
+Workflow:
+
+Manual Trigger → Google Drive Download → Extract From File → JavaScript Processing → Loop Over Items → Basic LLM Chain → JavaScript Output Processing → Convert to File → Google Drive Upload.
+
+The AI analysis captures:
+
+* Review ID
+* Customer rating
+* Customer theme
+* Customer problem
+* Customer impact
+* Product opportunity
+
+The workflow also supports structured product insight generation and Weekly Product Pulse reporting.
+
+6. Customer Insights
+
+Six major customer themes identified:
+
+1. Customer Support Experience
+2. Trust and Financial Concerns
+3. Pricing and Fee Transparency
+4. App Performance and Reliability
+5. Feature and Usability Requests
+6. Update Communication
+
+Validated Evidence Summary
+
+Theme	Review Records
+Pricing and Fee Transparency	20
+Customer Support	14
+Feature and Usability	12
+Trust	11
+App Performance	6
+Update Communication	1
+Total	64
+
+These represent 64 theme-review records from 60 unique selected reviews, not 64 unique customers.
+
+7. Product Opportunities
+
+Based on the selected customer feedback evidence:
+
+Opportunity 1 – Customer Support
+Improve ticket ownership, resolution tracking and communication.
+
+Opportunity 2 – Fee Transparency
+Improve visibility of estimated and itemised transaction charges.
+
+Opportunity 3 – App Performance
+Investigate reported login issues, chart latency and reliability concerns.
+
+These are proposed product opportunities, not confirmed root causes.
+
+8. Weekly Product Pulse
+
+The project includes an AI-generated Weekly Product Pulse summarising:
+
+* Recurring customer themes
+* Customer pain points
+* Supporting review evidence
+* Product opportunities
+* Recommended areas for investigation
+
+9. Methodology and Limitations
+
+* Analysis uses 1,000 publicly available app reviews.
+* AI-generated classifications were reviewed against selected original reviews.
+* The validated evidence set is not statistically representative of all Groww customers.
+* Customer allegations are treated as unverified statements.
+* Product opportunities require further validation before implementation.
+* The project does not provide investment recommendations.
+
+10. Run the Dashboard Locally
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Run:
+
+streamlit run review_intelligence/dashboard/app.py
+
+11. Project Deliverables
+
+* Interactive Streamlit dashboard
+* Python-based review analysis
+* Validated customer theme summary
+* n8n workflow JSON backup
+* AI-generated structured review analysis
+* Weekly Product Pulse report
+* Product opportunities and recommendations
+
+12. Author
+
+Dr. Mohini Solanki
+Product Management Portfolio Project
+
+Focus: Customer Feedback Intelligence, Product Analytics, AI Automation and Product Discovery.
