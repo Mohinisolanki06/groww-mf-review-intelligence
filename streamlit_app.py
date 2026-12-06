@@ -1081,10 +1081,10 @@ else:
                         key="biz_webhook",
                     )
 
-                gate_b1, gate_b2 = st.columns([1.25, 0.9], gap="small")
+                gate_b1, gate_b2 = st.columns([1, 1], gap="small")
                 with gate_b1:
                     approve_clicked = st.button(
-                        "Approve & Run Actions",
+                        "Approve",
                         icon=":material/check_circle:",
                         type="primary",
                         use_container_width=True,
@@ -1092,7 +1092,7 @@ else:
                     )
                 with gate_b2:
                     reject_clicked = st.button(
-                        "Reject / Hold",
+                        "Reject",
                         icon=":material/cancel:",
                         use_container_width=True,
                         key="biz_reject_btn",
