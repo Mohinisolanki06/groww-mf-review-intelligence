@@ -69,25 +69,25 @@ THEME_TAXONOMY = [
         "id": "fee_transparency",
         "name": "Fee & Exit Load Transparency",
         "keywords": ["exit load", "charge", "commission", "fee", "hidden", "deduct", "expense ratio", "stamp duty", "payout", "redeem", "switch", "fifo"],
-        "summary": "Users confuse Groww's 0% platform commission with AMC-levied exit loads, SIP FIFO aging, and switch deductions.",
+        "summary": "Users confuse 0% Groww commission with AMC exit loads, SIP FIFO aging, and switch fees.",
     },
     {
         "id": "sip_mandate",
         "name": "SIP Autopay & Mandate Reliability",
         "keywords": ["autopay", "mandate", "upi", "installment", "step-up", "debit", "failed", "bank"],
-        "summary": "Recurring UPI autopay failures and delayed mandate approvals disrupt monthly SIP execution.",
+        "summary": "UPI autopay failures and delayed mandate approvals disrupt monthly SIP debits.",
     },
     {
         "id": "nav_order_tracking",
         "name": "NAV Cut-Off & Order Tracking Clarity",
         "keywords": ["nav", "cut-off", "allotment", "processing", "timeline", "eta", "t+1", "in progress", "delay"],
-        "summary": "Investors report uncertainty around 3 PM NAV cut-offs and multi-day AMC allotment status updates.",
+        "summary": "Confusion around 3 PM NAV cut-offs and multi-day AMC allotment timelines.",
     },
     {
         "id": "support_escalation",
         "name": "Support Bot & Resolution Speed",
         "keywords": ["support", "bot", "faq", "ticket", "human", "reply", "looping", "generic"],
-        "summary": "Automated support loops fail to answer specific fee breakdown or missing-debit reconciliation queries.",
+        "summary": "Automated FAQ loops fail to resolve fee breakdown or missing-debit queries.",
     },
     {
         "id": "ux_reports_praise",
@@ -466,10 +466,10 @@ Context:
 2. Show clear **NAV cut-off & AMC allotment ETA milestones** on pending order screens.
 3. Escalate unresolved payment reconciliation tickets faster from the automated Support Bot."""
     else:
-        obs_line = f"{fee_detection['mention_count']} reviews flag unexpected **exit load** deductions. Users equate Groww's \"0% commission\" messaging with zero redemption charges and miss SIP FIFO installment aging and scheme-switch exit load rules."
-        actions_block = """1. Add a real-time **Exit Load & FIFO Installment Calculator** directly on the Redeem/Switch confirmation slider before order submit.
-2. Clarify **"₹0 Groww Fee vs AMC Exit Load"** in plain language inside payout breakdowns and post-redemption receipts.
-3. Upgrade the Support Bot with **order-aware exit load & UPI mandate diagnostics** to cut 1-star escalations."""
+        obs_line = f"{fee_detection['mention_count']} reviews flag unexpected **exit load** deductions; users equate \"0% commission\" with zero redemption fees and miss SIP FIFO aging and switch rules."
+        actions_block = """1. Add a real-time **Exit Load & FIFO Calculator** on the Redeem/Switch confirmation screen.
+2. Clarify **"₹0 Groww Fee vs. AMC Exit Load"** in payout breakdowns and receipts.
+3. Upgrade Support Bot with **order-aware exit load & UPI mandate diagnostics**."""
 
     pulse = f"""### Groww MF Weekly Product Pulse ({date_range['start']} to {date_range['end']})
 
