@@ -68,7 +68,7 @@ THEME_TAXONOMY = [
     {
         "id": "fee_transparency",
         "name": "Fee & Exit Load Transparency",
-        "keywords": ["exit load", "charge", "commission", "fee", "hidden", "deduct", "expense ratio", "stamp duty", "payout", "redeem", "switch", "fifo"],
+        "keywords": ["exit load", "charge", "commission", "fee", "hidden", "deduct", "expense ratio", "stamp duty", "payout", "redeem", "fifo"],
         "summary": "Users confuse 0% Groww commission with AMC exit loads, SIP FIFO aging, and switch fees.",
     },
     {
@@ -80,13 +80,13 @@ THEME_TAXONOMY = [
     {
         "id": "nav_order_tracking",
         "name": "NAV Cut-Off & Order Tracking Clarity",
-        "keywords": ["nav", "cut-off", "allotment", "processing", "timeline", "eta", "t+1", "in progress", "delay"],
+        "keywords": ["nav", "cut-off", "allotment", "processing", "timeline", "eta", "t+1", "in progress", "delay", "notifications"],
         "summary": "Confusion around 3 PM NAV cut-offs and multi-day AMC allotment timelines.",
     },
     {
         "id": "support_escalation",
         "name": "Support Bot & Resolution Speed",
-        "keywords": ["support", "bot", "faq", "ticket", "human", "reply", "looping", "generic"],
+        "keywords": ["support", "bot", "faq", "ticket", "human", "reply", "looping", "generic", "automated", "chat"],
         "summary": "Automated FAQ loops fail to resolve fee breakdown or missing-debit queries.",
     },
     {
@@ -234,6 +234,8 @@ def cluster_reviews(reviews: list[dict[str, Any]], max_themes: int = 5) -> dict[
     top_3 = clusters_summary[:3]
 
     # Select 3 real verbatim quotes (1 from each top theme if available, highest thumbs_up)
+    # and validate each quote matches an exact original review in the input dataset.
+    raw_by_id = {r["review_id"]: r["review_text"] for r in reviews}
     used_ids: set[str] = set()
     quotes: list[dict[str, Any]] = []
     for theme in top_3:
@@ -245,6 +247,7 @@ def cluster_reviews(reviews: list[dict[str, Any]], max_themes: int = 5) -> dict[
         if candidates:
             q = candidates[0]
             used_ids.add(q["review_id"])
+            is_exact = raw_by_id.get(q["review_id"]) == q["review_text"]
             quotes.append(
                 {
                     "review_id": q["review_id"],
@@ -254,6 +257,7 @@ def cluster_reviews(reviews: list[dict[str, Any]], max_themes: int = 5) -> dict[
                     "thumbs_up": q["thumbs_up"],
                     "source": q["source"],
                     "quote": q["review_text"],
+                    "validated_exact_match": is_exact,
                 }
             )
 

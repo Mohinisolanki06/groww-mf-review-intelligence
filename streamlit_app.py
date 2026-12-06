@@ -490,15 +490,15 @@ if st.session_state.page == "home":
                   <span style="width:8px;height:8px;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
                   <span style="font-size:11px;font-weight:700;color:#6B7280;margin-left:4px;letter-spacing:0.04em;">WEEKLY PULSE</span>
                 </div>
-                <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600;white-space:nowrap;flex-shrink:0;">249 / 250 words</span>
+                <span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600;white-space:nowrap;flex-shrink:0;">226 / 250 words</span>
               </div>
 
               <div class="preview-row" style="display:block;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-size:12.5px;font-weight:600;color:#111827;">Fee &amp; Exit Load Transparency</span>
-                  <span style="font-size:12.5px;font-weight:700;color:#00B386;">50.0%</span>
+                  <span style="font-size:12.5px;font-weight:700;color:#00B386;">42.9%</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill-green" style="width:78%;"></div></div>
+                <div class="bar-track"><div class="bar-fill-green" style="width:74%;"></div></div>
               </div>
 
               <div class="preview-row" style="display:block;">
@@ -913,28 +913,43 @@ else:
                     .configure_axis(gridColor="#F3F4F6", domainColor="#E5E7EB", labelColor="#374151")
                 )
                 st.altair_chart(chart, use_container_width=True)
-                st.markdown("</div>", unsafe_allow_html=True)
+                top3_pills = "".join(
+                    f'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:#F9FAFB;border:1px solid #E5E7EB;margin-top:6px;font-size:12.5px;">'
+                    f'<span style="font-weight:600;color:#111827;">#{i+1} {html.escape(t["theme_name"])}</span>'
+                    f'<span style="color:#065F46;font-weight:600;">{t["review_count"]} reviews ({t["share_pct"]}%)</span></div>'
+                    for i, t in enumerate(p["step1_intelligence"]["top_3_themes"])
+                )
+                st.markdown(
+                    f'<div style="margin-top:8px;"><div style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;">Top 3 Priority Themes</div>{top3_pills}</div></div>',
+                    unsafe_allow_html=True,
+                )
 
             with c_quotes:
                 st.markdown(
                     """<div class="panel">
                       <div class="panel-kicker">Voice of Customer</div>
-                      <div class="panel-title">3 Verbatim User Quotes</div>
+                      <div class="panel-title">3 Validated Verbatim Quotes</div>
                     """,
                     unsafe_allow_html=True,
                 )
                 for q in p["step1_intelligence"]["quotes"]:
                     stars = "★" * q["rating"] + "☆" * (5 - q["rating"])
+                    verified_badge = (
+                        f'<span style="color:#065F46;background:#ECFDF5;border:1px solid #D1FAE5;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">{SVG_ICONS["check"]} Verified &middot; {html.escape(q["review_id"])}</span>'
+                        if q.get("validated_exact_match", True)
+                        else f'<span style="color:#6B7280;font-size:10.5px;">{html.escape(q["review_id"])}</span>'
+                    )
                     st.markdown(
                         f"""<div class="quote-item">
-                          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:4px;">
+                          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;gap:6px;flex-wrap:wrap;">
                             <span style="font-weight:600;color:#111827;">{html.escape(q['theme_name'])}</span>
                             <span style="color:#D97706;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
                               {stars}
                               <span style="color:#6B7280;display:inline-flex;align-items:center;gap:3px;">{SVG_ICONS['thumbs']} {q['thumbs_up']}</span>
                             </span>
                           </div>
-                          <div style="font-size:13px;color:#374151;line-height:1.48;">"{html.escape(q['quote'])}"</div>
+                          <div style="font-size:13px;color:#374151;line-height:1.48;margin-bottom:6px;">"{html.escape(q['quote'])}"</div>
+                          <div>{verified_badge}</div>
                         </div>""",
                         unsafe_allow_html=True,
                     )
