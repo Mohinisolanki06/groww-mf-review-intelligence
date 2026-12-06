@@ -1,10 +1,10 @@
 # Email Draft (Not Sent)
 
 - **To:** mf-product-pulse@groww-internal.example, support-leads@groww-internal.example
-- **Subject:** Weekly Product Pulse + Customer Clarification — 2026-12-05 (Exit Load & Redemption Fee Clarification)
+- **Subject:** Weekly Product Pulse + Customer Clarification — 2026-12-06 (Exit Load & Redemption Fee Clarification)
 - **Auto-Send:** `false` (Draft Only)
 - **Approved By:** Product & Support Lead
-- **Created At:** 2026-12-05T17:03:37.110536+00:00
+- **Created At:** 2026-12-06T08:41:43.498674+00:00
 
 ---
 
@@ -49,7 +49,7 @@ Official Sources:
 - Exit Load in Mutual Funds — How It Works & Calculation: https://groww.in/p/exit-load
 - Groww Mutual Funds Pricing & Platform Charges: https://groww.in/pricing/mutual-funds
 
-Last checked: 2026-12-05
+Last checked: 2026-12-06
 
 ---
 Note: Saved as DRAFT via approval-gated MCP workflow (auto-send disabled).

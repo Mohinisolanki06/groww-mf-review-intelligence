@@ -4,7 +4,7 @@
     "title": "Groww Mutual Funds Pricing & Platform Charges",
     "url": "https://groww.in/pricing/mutual-funds",
     "topic": "platform_charges",
-    "last_checked": "2026-12-05",
+    "last_checked": "2026-12-06",
     "chunks": [
       "Groww charges Rs 0 account opening fee, Rs 0 annual maintenance charge (AMC), and 0% commission on Direct Mutual Funds.",
       "Groww does not charge any platform transaction fee for buying, switching, or redeeming mutual fund units.",
@@ -16,7 +16,7 @@
     "title": "Exit Load in Mutual Funds — How It Works & Calculation",
     "url": "https://groww.in/p/exit-load",
     "topic": "exit_load",
-    "last_checked": "2026-12-05",
+    "last_checked": "2026-12-06",
     "chunks": [
       "An exit load is a fee charged by the mutual fund house (AMC)—not by Groww—when an investor redeems or switches units before a specified holding period defined in the scheme's Scheme Information Document (SID).",
       "For many equity mutual funds, AMCs levy an exit load (commonly 1% of the redemption value) if units are redeemed within 1 year (365 days) from the date of allotment; after the specified period, exit load is typically 0%.",
@@ -30,7 +30,7 @@
     "title": "Expense Ratio in Mutual Funds",
     "url": "https://groww.in/p/expense-ratio",
     "topic": "expense_ratio",
-    "last_checked": "2026-12-05",
+    "last_checked": "2026-12-06",
     "chunks": [
       "Expense ratio is the annual operating fee charged by the Asset Management Company (AMC) to manage a mutual fund scheme, covering fund management, administration, and registrar costs.",
       "Groww offers Direct Plans, which have lower expense ratios than Regular Plans because no distributor commission is paid.",
@@ -42,7 +42,7 @@
     "title": "Groww Update: Base Expense Ratio vs Total Expense Ratio",
     "url": "https://groww.in/updates/groww-now-shows-base-expense-ratio-instead-of-total-expense-ratio",
     "topic": "expense_ratio",
-    "last_checked": "2026-12-05",
+    "last_checked": "2026-12-06",
     "chunks": [
       "Groww updated scheme pages to clarify expense ratio disclosures so users can compare fund management costs transparently across AMCs.",
       "Statutory levies such as GST on management fees and brokerage/transaction costs incurred inside the fund affect net scheme NAV as regulated by SEBI."
@@ -53,7 +53,7 @@
     "title": "Stamp Duty & Statutory Charges on Mutual Funds",
     "url": "https://groww.in/help/mutual-funds",
     "topic": "stamp_duty",
-    "last_checked": "2026-12-05",
+    "last_checked": "2026-12-06",
     "chunks": [
       "Government stamp duty of 0.005% applies to all mutual fund purchase transactions including lump sum, SIP installments, STP-in, and dividend reinvestments.",
       "Stamp duty is NOT charged on mutual fund redemptions or withdrawals.",

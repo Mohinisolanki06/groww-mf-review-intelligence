@@ -615,10 +615,11 @@ def run_intelligence_pipeline(
         fee_detection=fee_detection,
         groq_api_key=groq_api_key,
     )
+    today_iso = date.today().isoformat()
     fee_explainer = generate_fee_explainer(
         fee_detection=fee_detection,
         rag_context=rag_context,
-        checked_date="2026-12-05",
+        checked_date=today_iso,
         groq_api_key=groq_api_key,
     )
 
@@ -628,7 +629,7 @@ def run_intelligence_pipeline(
             "total_input_reviews": parsed["total_input_reviews"],
             "analyzed_reviews_count": parsed["analyzed_reviews_count"],
             "date_range": parsed["date_range"],
-            "generated_date": "2026-12-05",
+            "generated_date": today_iso,
         },
         "step1_intelligence": {
             "themes": clustered["themes"],

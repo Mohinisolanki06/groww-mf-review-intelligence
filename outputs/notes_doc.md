@@ -2,7 +2,7 @@
 
 ---
 
-## Weekly Product Intelligence Entry — 2026-12-05
+## Weekly Product Intelligence Entry — 2026-12-06
 - **Approved By:** Product & Support Lead
 - **Top 3 Themes:** Fee & Exit Load Transparency, SIP Autopay & Mandate Reliability, Support Bot & Resolution Speed
 - **Identified Fee Issue:** Exit Load Misunderstanding on Mutual Fund Redemptions & Switches (users confuse Groww's 0% commission with AMC exit loads & SIP FIFO rules)

@@ -9,7 +9,7 @@ An end-to-end **RAG & Context Engineering** workflow for **Groww Mutual Funds** 
 ---
 
 ## Identified Fee Issue from Reviews
-- **Primary Confusion:** **Exit Load Misunderstanding on Mutual Fund Redemptions & Switches** (`13` review matches in `data/groww_reviews_sample.csv`).
+- **Primary Confusion:** **Exit Load Misunderstanding on Mutual Fund Redemptions & Switches** (`14` review matches / `50.0%` of analyzed reviews, `915` helpful votes in `data/groww_reviews_sample.csv`).
 - **Root Cause:** Users equate Groww's **"0% commission / ₹0 platform fee"** messaging with zero redemption charges and miss:
   1. Exit load is levied by the **AMC**, not Groww.
   2. SIP redemptions follow **FIFO per installment**, so recent SIP installments incur exit load even if the SIP started >1 year ago.
@@ -18,10 +18,15 @@ An end-to-end **RAG & Context Engineering** workflow for **Groww Mutual Funds** 
 ---
 
 ## Where MCP Approval Happens
-1. **Modern Web Dashboard (`app.py` + `templates/index.html`):**
+1. **Live Streamlit Cloud App (`streamlit_app.py`):**
+   - Live Prototype: https://mohinisolanki06-groww-mf-review-intelligen-streamlit-app-tw1qct.streamlit.app/
+   - GitHub Repo: https://github.com/Mohinisolanki06/groww-mf-review-intelligence
+   - In **Workspace → Tab 2 (`2. Outputs & Approval`)**, nothing is saved until the user clicks **`Approve & Save Drafts`**.
+   - Toggle **`Engineering Inspector`** in the workspace footer to inspect retrieved RAG chunks, MCP tool schemas (`append_to_notes_doc`, `create_email_draft`), and raw JSON payloads.
+2. **Custom Starlette Dashboard (`app.py` + `templates/index.html`):**
    - Running `/api/run` executes Steps 1–3 and **halts** at `prepare_mcp_proposals()` (`status: "PENDING_APPROVAL"`).
    - Nothing is written to `outputs/notes_doc.md` or `outputs/email_draft.md` until the user inspects/edits the payloads in the **Human-in-the-Loop MCP Gate** section and clicks **Approve & Execute Selected MCP Actions** (`/api/mcp/approve`).
-2. **n8n Workflow (`n8n/Groww_Review_Workflow_Complete.json`):**
+3. **n8n Workflow (`n8n/Groww_Review_Workflow_Complete.json`):**
    - After `Stage MCP Tool Payloads`, the workflow pauses at **`Approval Gate (Human-in-the-Loop)`** (`n8n-nodes-base.wait` webhook) and routes through **`IF Approved?`** before executing `MCP Action 1: Append to Google Doc` and `MCP Action 2: Create Gmail Draft (No Auto-Send)`.
 
 ---
