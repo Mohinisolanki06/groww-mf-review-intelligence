@@ -185,7 +185,7 @@
         "conditions": {
           "boolean": [
             {
-              "value1": "={{ $json.body.approved === true }}",
+              "value1": "={{ $json.body?.approved === true || $json.body?.approved === 'true' || $json.query?.approved === 'true' }}",
               "value2": true
             }
           ]
@@ -233,6 +233,14 @@
       "position": [2000, 100],
       "id": "gmail-draft-18",
       "name": "MCP Action 2: Create Gmail Draft (No Auto-Send)"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [2000, 280],
+      "id": "rejected-noop-19",
+      "name": "Rejected — No Docs or Gmail Action"
     }
   ],
   "connections": {
@@ -298,7 +306,9 @@
           { "node": "MCP Action 1: Append to Google Doc", "type": "main", "index": 0 },
           { "node": "MCP Action 2: Create Gmail Draft (No Auto-Send)", "type": "main", "index": 0 }
         ],
-        []
+        [
+          { "node": "Rejected — No Docs or Gmail Action", "type": "main", "index": 0 }
+        ]
       ]
     }
   },

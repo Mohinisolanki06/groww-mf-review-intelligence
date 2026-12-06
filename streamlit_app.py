@@ -372,6 +372,8 @@ if "mcp_proposal" not in st.session_state:
     st.session_state.mcp_proposal = None
 if "mcp_execution" not in st.session_state:
     st.session_state.mcp_execution = None
+if "mcp_rejected" not in st.session_state:
+    st.session_state.mcp_rejected = False
 if "session_notes_entry" not in st.session_state:
     st.session_state.session_notes_entry = None
 if "session_email_draft" not in st.session_state:
@@ -781,6 +783,7 @@ else:
                             st.session_state.pipeline_data = new_res
                             st.session_state.mcp_proposal = prepare_mcp_proposals(new_res)
                             st.session_state.mcp_execution = None
+                            st.session_state.mcp_rejected = False
                             st.session_state.session_notes_entry = None
                             st.session_state.session_email_draft = None
                             st.session_state.dataset_label = uploaded_csv.name
@@ -799,6 +802,7 @@ else:
                 st.session_state.pipeline_data = demo_res
                 st.session_state.mcp_proposal = prepare_mcp_proposals(demo_res)
                 st.session_state.mcp_execution = None
+                st.session_state.mcp_rejected = False
                 st.session_state.session_notes_entry = None
                 st.session_state.session_email_draft = None
                 st.session_state.dataset_label = "groww_reviews_sample.csv (10-Week Demo)"
@@ -845,12 +849,15 @@ else:
                 unsafe_allow_html=True,
             )
         with k3:
-            st_word = "Approved" if is_approved else "Pending Review"
-            st_col = "#00B386" if is_approved else "#B45309"
-            st_sub = "Notes & Email Draft ready" if is_approved else "Sign off in Outputs & Approval"
+            if is_approved:
+                st_word, st_col, st_sub = "Approved", "#00B386", "Notes & Email Draft ready"
+            elif st.session_state.mcp_rejected:
+                st_word, st_col, st_sub = "Rejected", "#DC2626", "Google Docs & Gmail blocked"
+            else:
+                st_word, st_col, st_sub = "Pending Gate", "#B45309", "Approve before Docs & Gmail"
             st.markdown(
                 f"""<div class="kpi-card">
-                  <div class="kpi-label">Approval Status</div>
+                  <div class="kpi-label">MCP Approval Gate</div>
                   <div class="kpi-value" style="color:{st_col};">{st_word}</div>
                   <div class="kpi-sub">{st_sub}</div>
                 </div>""",
@@ -994,30 +1001,74 @@ else:
                 )
 
             with col_signoff:
+                notes_args = mcp["actions"]["append_to_notes_doc"]["arguments"]
                 email_args = mcp["actions"]["create_email_draft"]["arguments"]
+                gate_badge = (
+                    '<span style="background:#ECFDF5;color:#065F46;border:1px solid #D1FAE5;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;">Approved</span>'
+                    if is_approved
+                    else (
+                        '<span style="background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;">Rejected</span>'
+                        if st.session_state.mcp_rejected
+                        else '<span style="background:#FFFBEB;color:#92400E;border:1px solid #FDE68A;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;">Pending Gate</span>'
+                    )
+                )
                 st.markdown(
                     f"""<div class="panel">
-                      <div class="panel-kicker">Human Sign-Off</div>
-                      <div class="panel-title">Approve &amp; Save Drafts</div>
-                      <p style="font-size:13px;color:#4B5563;margin-top:-4px;">
-                        Nothing is saved until you approve. Email drafts never auto-send.
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div>
+                          <div class="panel-kicker">MCP Approval Gate</div>
+                          <div class="panel-title" style="margin-bottom:4px;">Approve Before Docs &amp; Gmail</div>
+                        </div>
+                        {gate_badge}
+                      </div>
+                      <p style="font-size:13px;color:#4B5563;margin-top:2px;">
+                        Nothing appends to Google Docs/Notes or creates a Gmail Draft until you approve. Drafts never auto-send.
                       </p>
                       <div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:0.75rem;font-size:12.5px;color:#374151;margin-bottom:10px;">
-                        <div><strong>Draft Subject:</strong> {html.escape(email_args['subject'])}</div>
+                        <div><strong>Action 1:</strong> Append to Google Docs / Notes ({html.escape(notes_args['date'])})</div>
+                        <div style="margin-top:4px;"><strong>Action 2:</strong> Create Gmail Draft — <em>{html.escape(email_args['subject'])}</em></div>
                       </div>
                     """,
                     unsafe_allow_html=True,
                 )
 
-                biz_notes = st.checkbox("Save entry to Product Notes", value=True, key="biz_notes_chk")
-                biz_email = st.checkbox("Create Email Draft (No Auto-Send)", value=True, key="biz_email_chk")
+                biz_notes = st.checkbox("Append to Google Docs / Product Notes", value=True, key="biz_notes_chk")
+                biz_email = st.checkbox("Create Gmail Draft (No Auto-Send)", value=True, key="biz_email_chk")
                 biz_approver = st.text_input("Approved By", value="Product & Support Lead", key="biz_approver")
 
-                with st.expander("Edit email text before saving", icon=":material/edit_note:"):
-                    edited_subj = st.text_input("Subject", value=email_args["subject"], key="biz_subj")
-                    edited_body = st.text_area("Body", value=email_args["body"], height=200, key="biz_body")
+                with st.expander("Preview Google Docs entry & Gmail draft", icon=":material/visibility:"):
+                    st.caption("Staged Google Docs / Notes Payload")
+                    st.json(notes_args)
+                    st.caption("Staged Gmail Draft (auto_send: false)")
+                    st.text(f"Subject: {email_args['subject']}\n\n{email_args['body']}")
 
-                if st.button("Approve & Save Drafts", icon=":material/check_circle:", type="primary", use_container_width=True, key="biz_approve_btn"):
+                with st.expander("Edit email or connect n8n webhook", icon=":material/edit_note:"):
+                    edited_subj = st.text_input("Subject", value=email_args["subject"], key="biz_subj")
+                    edited_body = st.text_area("Body", value=email_args["body"], height=190, key="biz_body")
+                    biz_webhook = st.text_input(
+                        "Optional n8n Approval Resume Webhook URL",
+                        placeholder="https://mohinisolanki.app.n8n.cloud/webhook/...",
+                        key="biz_webhook",
+                    )
+
+                gate_b1, gate_b2 = st.columns([1.25, 0.9], gap="small")
+                with gate_b1:
+                    approve_clicked = st.button(
+                        "Approve & Run Actions",
+                        icon=":material/check_circle:",
+                        type="primary",
+                        use_container_width=True,
+                        key="biz_approve_btn",
+                    )
+                with gate_b2:
+                    reject_clicked = st.button(
+                        "Reject / Hold",
+                        icon=":material/cancel:",
+                        use_container_width=True,
+                        key="biz_reject_btn",
+                    )
+
+                if approve_clicked:
                     exec_res = execute_approved_mcp(
                         proposal_id=mcp["proposal_id"],
                         approve_notes=biz_notes,
@@ -1025,16 +1076,31 @@ else:
                         edited_subject=edited_subj,
                         edited_body=edited_body,
                         reviewer_name=biz_approver,
+                        webhook_url=biz_webhook.strip() or None,
                     )
                     st.session_state.mcp_execution = exec_res
+                    st.session_state.mcp_rejected = False
                     notes_tool = exec_res["executed_tools"].get("append_to_notes_doc", {})
                     email_tool = exec_res["executed_tools"].get("create_email_draft", {})
                     st.session_state.session_notes_entry = notes_tool.get("appended_entry")
                     st.session_state.session_email_draft = email_tool.get("draft")
                     st.rerun()
 
+                if reject_clicked:
+                    execute_approved_mcp(
+                        proposal_id=mcp["proposal_id"],
+                        approve_notes=False,
+                        approve_email=False,
+                        reviewer_name=biz_approver,
+                    )
+                    st.session_state.mcp_execution = None
+                    st.session_state.mcp_rejected = True
+                    st.session_state.session_notes_entry = None
+                    st.session_state.session_email_draft = None
+                    st.rerun()
+
                 if is_approved:
-                    st.success("Approved. Your Notes entry and Email Draft are ready below.")
+                    st.success("Approved. Notes entry appended and Gmail Draft created (auto-send disabled).")
                     if st.session_state.session_notes_entry:
                         entry = st.session_state.session_notes_entry
                         notes_md_text = (
@@ -1060,6 +1126,8 @@ else:
                             icon=":material/download:",
                             use_container_width=True,
                         )
+                elif st.session_state.mcp_rejected:
+                    st.warning("Rejected — Google Docs / Notes append and Gmail Draft creation were blocked.")
                 st.markdown("</div>", unsafe_allow_html=True)
 
     # =======================================================================
