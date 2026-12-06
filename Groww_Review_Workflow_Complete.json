@@ -1,0 +1,310 @@
+{
+  "name": "Groww MF Review Intelligence & Approval-Gated MCP Workflow (Complete)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-900, 0],
+      "id": "trigger-manual-01",
+      "name": "When clicking Execute workflow"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "https://drive.google.com/file/d/1b5D8KhDXcbluKJpXxiEm4dhFcdjBd1KR/view?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [-700, 0],
+      "id": "gdrive-download-02",
+      "name": "Download Reviews CSV",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "JBwtQLgvaVnOFW6j",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [-500, 0],
+      "id": "extract-csv-03",
+      "name": "Extract CSV Rows"
+    },
+    {
+      "parameters": {
+        "jsCode": "const reviews = $input.all();\nreturn reviews\n  .filter(item => {\n    const clean = {};\n    for (const [k, v] of Object.entries(item.json)) {\n      clean[k.replace(/^\\uFEFF/, '').trim()] = v;\n    }\n    return clean.review_text && String(clean.review_text).trim().length > 0;\n  })\n  .map(item => {\n    const clean = {};\n    for (const [k, v] of Object.entries(item.json)) {\n      clean[k.replace(/^\\uFEFF/, '').trim()] = v;\n    }\n    return {\n      json: {\n        review_id: clean.review_id,\n        review_date: clean.review_date,\n        rating: Number(clean.star_rating || clean.rating || 3),\n        review_text: String(clean.review_text).trim(),\n        thumbs_up: Number(clean.thumbs_up || 0),\n        app_version: clean.app_version,\n        source: clean.source\n      }\n    };\n  });"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-300, 0],
+      "id": "normalize-reviews-04",
+      "name": "Normalize Review Schema"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allReviews = $input.all().map(i => i.json);\nconst mfPatterns = [\n  /mutual[\\s-]?funds?/i, /\\bMF\\b/i, /\\bSIP\\b/i, /\\bNAV\\b/i, /\\bELSS\\b/i,\n  /\\bAMC\\b/i, /expense ratio/i, /exit load/i, /direct plan/i, /redemption|redeem/i, /stamp duty/i\n];\nconst mfReviews = allReviews.filter(r => mfPatterns.some(p => p.test(r.review_text)));\n\nconst feeKeywords = {\n  exit_load: /\\bexit[\\s-]?load\\b|withdrawal\\s*fee|hidden\\s*charges?/gi,\n  expense_ratio: /\\bexpense[\\s-]?ratio\\b/gi,\n  stamp_duty: /\\bstamp[\\s-]?duty\\b/gi,\n  commission: /\\bzero\\s*commission\\b|0%\\s*commission|\\bcommission\\b/gi,\n  taxes: /\\bSTCG\\b|\\bLTCG\\b|\\btaxes?\\b/gi\n};\n\nconst feeCounts = {};\nconst feeEvidence = [];\nfor (const [key, pattern] of Object.entries(feeKeywords)) {\n  let mentions = 0;\n  for (const r of mfReviews) {\n    const matches = [...String(r.review_text).matchAll(new RegExp(pattern.source, pattern.flags))];\n    if (matches.length > 0) {\n      mentions += matches.length;\n      feeEvidence.push({ review_id: r.review_id, rating: r.rating, thumbs_up: r.thumbs_up, category: key, text: r.review_text });\n    }\n  }\n  feeCounts[key] = mentions;\n}\n\n// Context engineering: keep top 60 highest-signal reviews so Groq context stays within limits\nconst prioritized = [...mfReviews].sort((a, b) => (b.thumbs_up - a.thumbs_up) || (a.rating - b.rating)).slice(0, 60);\n\nreturn [{\n  json: {\n    total_input_reviews: allReviews.length,\n    total_mf_reviews: mfReviews.length,\n    fee_keyword_counts: feeCounts,\n    fee_evidence: feeEvidence.slice(0, 15),\n    mf_reviews: prioritized\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-100, 0],
+      "id": "filter-and-signals-05",
+      "name": "Filter MF Reviews & Fee Signals"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Senior Product Analyst for Groww Mutual Funds.\nAnalyze the reviews and fee signals below.\n\nTasks:\n1. Cluster reviews into a maximum of 5 themes.\n2. Rank the top 3 themes.\n3. Extract 3 exact verbatim customer quotes (copy word-for-word with review_id).\n4. Identify the primary recurring fee/charge confusion directly supported by the reviews.\n5. Provide 1 concise key observation.\n\nReturn ONLY valid JSON matching this schema:\n{\n  \"themes\": [{\"name\": \"\", \"count_estimate\": 0, \"summary\": \"\"}],\n  \"top_3_themes\": [\"\"],\n  \"customer_quotes\": [{\"review_id\": \"\", \"quote\": \"\"}],\n  \"fee_issue\": {\"identified\": true, \"title\": \"\", \"description\": \"\", \"evidence_review_ids\": []},\n  \"key_observation\": \"\"\n}\n\nFee Signal Counts: {{ JSON.stringify($json.fee_keyword_counts) }}\nFee Evidence Snippets: {{ JSON.stringify($json.fee_evidence) }}\nPrioritized Reviews: {{ JSON.stringify($json.mf_reviews) }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [120, 0],
+      "id": "llm-step1-06",
+      "name": "Step 1: Review Intelligence LLM"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "maxTokensToSample": 1800,
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [360, 260],
+      "id": "groq-model-07",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "TzN4zwG2J5ed77J9",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.text || '';\nconst cleaned = raw.trim().replace(/^```json\\s*/i, '').replace(/^```\\s*/, '').replace(/\\s*```$/, '');\nconst parsed = JSON.parse(cleaned);\nreturn [{ json: parsed }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [340, 0],
+      "id": "parse-step1-08",
+      "name": "Parse Step 1 JSON"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Product Manager at Groww Mutual Funds.\nCreate a Weekly Product Pulse note strictly <= 250 words in Markdown.\n\nMust include:\n- Summary of top 3 themes\n- All 3 verbatim customer quotes with review_id\n- Key observation highlighting the detected fee confusion ({{ $json.fee_issue.title }})\n- 3 concrete action ideas for the product team\n\nAnalysis JSON:\n{{ JSON.stringify($json) }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [560, -100],
+      "id": "llm-step2-pulse-09",
+      "name": "Step 2: Weekly Product Pulse (<=250w)"
+    },
+    {
+      "parameters": {
+        "url": "https://groww.in/pricing/mutual-funds",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [560, 120],
+      "id": "http-groww-pricing-10",
+      "name": "RAG Source 1: Groww MF Pricing"
+    },
+    {
+      "parameters": {
+        "url": "https://groww.in/p/exit-load",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [760, 120],
+      "id": "http-groww-exitload-11",
+      "name": "RAG Source 2: Groww Exit Load Guide"
+    },
+    {
+      "parameters": {
+        "jsCode": "const stripHtml = (s) => String(s || '').replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 3500);\nconst step1 = $('Parse Step 1 JSON').first().json;\nconst pulseText = $('Step 2: Weekly Product Pulse (<=250w)').first().json.text;\nconst pricingDoc = stripHtml($('RAG Source 1: Groww MF Pricing').first().json.data || '');\nconst exitLoadDoc = stripHtml($('RAG Source 2: Groww Exit Load Guide').first().json.data || '');\n\nreturn [{\n  json: {\n    date: new Date().toISOString().slice(0, 10),\n    step1,\n    weekly_pulse: pulseText,\n    official_sources: [\n      { url: 'https://groww.in/p/exit-load', excerpt: exitLoadDoc },\n      { url: 'https://groww.in/pricing/mutual-funds', excerpt: pricingDoc }\n    ]\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 0],
+      "id": "rag-context-builder-12",
+      "name": "Build RAG Context Payload"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Groww Support Knowledge Specialist.\nBased ONLY on the official Groww documentation excerpts below, explain the customer fee confusion detected in Step 1:\n\"{{ $json.step1.fee_issue.title }}: {{ $json.step1.fee_issue.description }}\"\n\nRules:\n- Return valid JSON only: {\"explanation_bullets\": [\"...\"], \"source_links\": [\"https://groww.in/p/exit-load\", \"https://groww.in/pricing/mutual-funds\"], \"last_checked\": \"{{ $json.date }}\"}\n- Maximum 6 bullets, neutral, facts-only tone.\n- Include exactly 2 official source links.\n\nOfficial Sources:\n{{ JSON.stringify($json.official_sources) }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [1180, 0],
+      "id": "llm-step3-explainer-13",
+      "name": "Step 3: RAG Fee Explainer LLM"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.text || '';\nconst cleaned = raw.trim().replace(/^```json\\s*/i, '').replace(/^```\\s*/, '').replace(/\\s*```$/, '');\nconst exp = JSON.parse(cleaned);\nconst ctx = $('Build RAG Context Payload').first().json;\n\nconst notesPayload = {\n  date: ctx.date,\n  top_themes: ctx.step1.top_3_themes,\n  weekly_pulse: ctx.weekly_pulse,\n  identified_fee_issue: ctx.step1.fee_issue.title,\n  explanation_bullets: (exp.explanation_bullets || []).slice(0, 6),\n  source_links: (exp.source_links || []).slice(0, 2)\n};\n\nconst emailDraft = {\n  subject: `Weekly Product Pulse + Customer Clarification — ${ctx.date}`,\n  body: `${ctx.weekly_pulse}\\n\\n---\\nCustomer Fee Clarification (${ctx.step1.fee_issue.title}):\\n${notesPayload.explanation_bullets.map(b => '- ' + b).join('\\n')}\\n\\nSources:\\n${notesPayload.source_links.join('\\n')}\\nLast checked: ${ctx.date}`\n};\n\nreturn [{ json: { notesPayload, emailDraft } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 0],
+      "id": "stage-mcp-payloads-14",
+      "name": "Stage MCP Tool Payloads"
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1580, 0],
+      "id": "approval-gate-wait-15",
+      "name": "Approval Gate (Human-in-the-Loop)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.body.approved === true }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1780, 0],
+      "id": "if-approved-16",
+      "name": "IF Approved?"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "https://docs.google.com/document/d/1-XuIkDKF4z4IOJtdTTc-VUEGoOiSHaNebNg3-f-YPKo/edit?tab=t.0",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ JSON.stringify($('Stage MCP Tool Payloads').first().json.notesPayload, null, 2) }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [2000, -100],
+      "id": "gdocs-append-17",
+      "name": "MCP Action 1: Append to Google Doc",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "hzb0cqmHLKMinZLv",
+          "name": "Google Docs account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $('Stage MCP Tool Payloads').first().json.emailDraft.subject }}",
+        "message": "={{ $('Stage MCP Tool Payloads').first().json.emailDraft.body }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2000, 100],
+      "id": "gmail-draft-18",
+      "name": "MCP Action 2: Create Gmail Draft (No Auto-Send)"
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [[{ "node": "Download Reviews CSV", "type": "main", "index": 0 }]]
+    },
+    "Download Reviews CSV": {
+      "main": [[{ "node": "Extract CSV Rows", "type": "main", "index": 0 }]]
+    },
+    "Extract CSV Rows": {
+      "main": [[{ "node": "Normalize Review Schema", "type": "main", "index": 0 }]]
+    },
+    "Normalize Review Schema": {
+      "main": [[{ "node": "Filter MF Reviews & Fee Signals", "type": "main", "index": 0 }]]
+    },
+    "Filter MF Reviews & Fee Signals": {
+      "main": [[{ "node": "Step 1: Review Intelligence LLM", "type": "main", "index": 0 }]]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          { "node": "Step 1: Review Intelligence LLM", "type": "ai_languageModel", "index": 0 },
+          { "node": "Step 2: Weekly Product Pulse (<=250w)", "type": "ai_languageModel", "index": 0 },
+          { "node": "Step 3: RAG Fee Explainer LLM", "type": "ai_languageModel", "index": 0 }
+        ]
+      ]
+    },
+    "Step 1: Review Intelligence LLM": {
+      "main": [[{ "node": "Parse Step 1 JSON", "type": "main", "index": 0 }]]
+    },
+    "Parse Step 1 JSON": {
+      "main": [
+        [
+          { "node": "Step 2: Weekly Product Pulse (<=250w)", "type": "main", "index": 0 },
+          { "node": "RAG Source 1: Groww MF Pricing", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Step 2: Weekly Product Pulse (<=250w)": {
+      "main": [[{ "node": "Build RAG Context Payload", "type": "main", "index": 0 }]]
+    },
+    "RAG Source 1: Groww MF Pricing": {
+      "main": [[{ "node": "RAG Source 2: Groww Exit Load Guide", "type": "main", "index": 0 }]]
+    },
+    "RAG Source 2: Groww Exit Load Guide": {
+      "main": [[{ "node": "Build RAG Context Payload", "type": "main", "index": 0 }]]
+    },
+    "Build RAG Context Payload": {
+      "main": [[{ "node": "Step 3: RAG Fee Explainer LLM", "type": "main", "index": 0 }]]
+    },
+    "Step 3: RAG Fee Explainer LLM": {
+      "main": [[{ "node": "Stage MCP Tool Payloads", "type": "main", "index": 0 }]]
+    },
+    "Stage MCP Tool Payloads": {
+      "main": [[{ "node": "Approval Gate (Human-in-the-Loop)", "type": "main", "index": 0 }]]
+    },
+    "Approval Gate (Human-in-the-Loop)": {
+      "main": [[{ "node": "IF Approved?", "type": "main", "index": 0 }]]
+    },
+    "IF Approved?": {
+      "main": [
+        [
+          { "node": "MCP Action 1: Append to Google Doc", "type": "main", "index": 0 },
+          { "node": "MCP Action 2: Create Gmail Draft (No Auto-Send)", "type": "main", "index": 0 }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  }
+}
